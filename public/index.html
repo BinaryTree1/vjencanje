@@ -14,6 +14,11 @@
 </head>
 <body>
 
+<!-- The pen: outlines that use filter: url(#sketch) get a slight waver, as if drawn by hand. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="sketch" x="-6%" y="-12%" width="112%" height="124%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="noise"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+</defs></svg>
+
 <!-- The painted story: six screens of scrolling over one sticky screen. -->
 <section class="story" data-story aria-label="Filip i Maja plešu u naslikanom vrtu">
   <div class="stage" data-stage>
@@ -215,15 +220,18 @@
    </div>
   </section>
 
-  <footer class="foot">
-    <p class="mut">Pitanja: Filip [telefon] · Maja [telefon]</p>
-    <p class="names small-names">Filip &amp; Maja</p>
-    <p class="credit">Slika je nadahnuta Claudeom Monetom. Pokret plesa: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu. Likovi: Microsoft Rocketbox Avatar Library (MIT).</p>
-    <canvas data-deco="pond" data-paint="raft" width="880" height="400" aria-hidden="true"></canvas>
-  </footer>
 </main>
 
+<footer class="foot">
+  <p class="mut">Pitanja: Filip [telefon] · Maja [telefon]</p>
+  <p class="names small-names">Filip &amp; Maja</p>
+  <p class="credit">Slika je nadahnuta Claudeom Monetom. Pokret plesa: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu. Likovi: Microsoft Rocketbox Avatar Library (MIT).</p>
+  <canvas data-deco="pond" data-paint="raft" width="880" height="400" aria-hidden="true"></canvas>
+</footer>
+
+
 <!-- The painting itself (about 0.6 MB) is fetched by site.js after the page is readable. -->
+<script src="js/drawn.js" defer></script>
 <script src="js/deco.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/rsvp.js" defer></script>
