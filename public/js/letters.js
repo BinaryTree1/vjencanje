@@ -1,8 +1,6 @@
 /* Brushed lettering for names and large headings (elements marked data-brush).
-   Each is redrawn on a canvas: the box is covered with the same dabs the pictures are made of (a rounded stroke with a
-   few bristle lines, lighter above and darker below) in one ink that varies only a little from dab to dab, and then
-   everything outside the letter shapes is taken away, so the letters keep their form; a few strokes are then allowed to
-   run a hair past the edges, as a brush does.
+   Each is redrawn on a canvas: first the letters in flat ink, which keeps their form, then small soft dabs of nearly
+   the same ink laid over them. The dabs mottle the ink like paint and let the edges swell a hair past the outline.
    The real text stays in the page for screen readers, search and copying; if anything here fails it simply stays visible. */
 (function () {
   const K = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), FACE = '"Cormorant Garamond", Georgia, serif', WEIGHT = 600;
@@ -33,38 +31,31 @@
     if (line) lines.push(line);
     const lhCss = parseFloat(cs.lineHeight), lh = (lhCss > 0 ? lhCss * K : size * 1.08), centred = cs.textAlign === 'center';
     const W = Math.ceil(Math.max.apply(null, lines.map((t) => m.measureText(t).width)) + pad * 2), H = Math.ceil(lh * (lines.length - 1) + size * 1.34);
-    m.canvas.width = W; m.canvas.height = H; m.font = font; m.fillStyle = m.strokeStyle = '#000'; m.lineJoin = 'round'; m.lineWidth = size * 0.016;
+    m.canvas.width = W; m.canvas.height = H; m.font = font; m.fillStyle = '#000';
     const xOf = (t) => (centred ? (W - m.measureText(t).width) / 2 : pad);
-    lines.forEach((t, i) => { m.fillText(t, xOf(t), size * 0.98 + i * lh); m.strokeText(t, xOf(t), size * 0.98 + i * lh); });
+    lines.forEach((t, i) => m.fillText(t, xOf(t), size * 0.98 + i * lh));
 
     cv.width = W; cv.height = H;
     const g = cv.getContext('2d');
     let seed = 7; for (let i = 0; i < text.length; i++) seed = (seed * 31 + text.charCodeAt(i)) >>> 0; // the same word is always painted the same way
     const R = (a, b) => { seed = (seed * 1664525 + 1013904223) >>> 0; return a + (seed / 4294967296) * (b - a); };
     const hsl = (h, s, l, a) => 'hsla(' + h + ',' + s + '%,' + l + '%,' + a + ')';
-    const wid = size * 0.1, len = size * 0.3, rows = Math.ceil(H / (wid * 0.6)) + 1;
+    // 1. the letters themselves, in flat ink: this is what keeps their form
+    g.font = font; g.fillStyle = hsl(INK[0], INK[1], INK[2], 1);
+    lines.forEach((t, i) => g.fillText(t, xOf(t), size * 0.98 + i * lh));
+    // 2. soft dabs laid over them, each one centred inside a letter: short, round-ended, turned this way and that,
+    //    a shade lighter or darker and a touch bluer or greener. Inside they give the ink the mottled look of paint;
+    //    at the sides their round ends reach the outline and here and there a hair past it, so the edge is soft, not cut.
+    const stencil = m.getImageData(0, 0, W, H).data, step = Math.max(1.5, size * 0.03), len = size * 0.048, wid = size * 0.03, e = Math.max(1, Math.round(size * 0.013));
+    const ink = (x, y) => x >= 0 && y >= 0 && x < W && y < H && stencil[(y * W + x) * 4 + 3] > 150;
     g.lineCap = 'round';
-    for (let pass = 0; pass < 2; pass++) for (let r = 0; r < rows; r++) for (let x = R(-len, 0); x < W + len * 0.4; ) {
-      const L = len * R(0.65, 1.2), y = r * wid * 0.6 + R(-wid * 0.25, wid * 0.25), ang = R(-0.2, 0.14), w2 = wid * R(0.85, 1.1);
-      const h = INK[0] + R(-4, 4), s = INK[1] + R(-5, 5), l = INK[2] + R(-8, 10) * (light ? 0.6 : 1);
-      g.save(); g.translate(x + L / 2, y); g.rotate(ang);
-      g.strokeStyle = hsl(h, s, l, 1); g.lineWidth = w2; g.beginPath(); g.moveTo(-L / 2, 0); g.lineTo(L / 2, 0); g.stroke();
-      for (let i = -1; i <= 1; i++) { g.strokeStyle = i < 0 ? hsl(h, s, l + (light ? 6 : 13), 0.6) : i > 0 ? hsl(h, s, l - (light ? 14 : 9), 0.55) : hsl(h, s, l + 5, 0.3); g.lineWidth = Math.max(1, size * 0.011); g.beginPath(); g.moveTo(-L / 2 + R(0, 4), i * w2 * 0.27); g.lineTo(L / 2 - R(0, 5), i * w2 * 0.27 + R(-0.6, 0.6)); g.stroke(); }
-      g.restore();
-      x += L * R(0.5, 0.75);
-    }
-    g.globalCompositeOperation = 'destination-in'; g.drawImage(m.canvas, 0, 0); g.globalCompositeOperation = 'source-over';
-    // A brush does not stop exactly at the line: where a row of dabs meets the side of a letter, some of them run a
-    // hair past it. Short strokes are added there, starting inside the letter and ending just outside.
-    const stencil = m.getImageData(0, 0, W, H).data, inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H && stencil[(y * W + x) * 4 + 3] > 128;
-    const over = size * 0.024, row = Math.max(2, Math.round(size * 0.03));   // bristle-thin, and only a hair long
-    for (let y = Math.round(row / 2); y < H; y += row) for (let x = 1; x < W; x++) {
-      const now = inside(x, y), before = inside(x - 1, y);
-      if (now === before || R(0, 1) > 0.38) continue;
-      const out = (now ? -1 : 1) * R(0.3, 1) * over, into = (now ? 1 : -1) * R(0.03, 0.07) * size, yy = y + R(-row * 0.3, row * 0.3);
-      const h = INK[0] + R(-4, 4), sat = INK[1] + R(-5, 5), l = INK[2] + R(-8, 10) * (light ? 0.6 : 1);
-      g.strokeStyle = hsl(h, sat, l, 0.9); g.lineWidth = size * 0.02 * R(0.7, 1.3);
-      g.beginPath(); g.moveTo(x + out, yy + R(-0.6, 0.6)); g.lineTo(x + into, yy); g.stroke();
+    for (let pass = 0; pass < 2; pass++) for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+      const px = Math.round(x + R(-0.5, 0.5) * step), py = Math.round(y + R(-0.5, 0.5) * step);
+      if (!ink(px, py) || !ink(px - e, py) || !ink(px + e, py) || !ink(px, py - e) || !ink(px, py + e)) continue; // a little way in from the edge
+      const a = -0.55 + R(-0.7, 0.7), L = len * R(0.6, 1.25), dx = Math.cos(a) * L / 2, dy = Math.sin(a) * L / 2;
+      g.strokeStyle = hsl(INK[0] + R(-12, 10), INK[1] + R(-6, 6), INK[2] + R(-5, 8) * (light ? 0.5 : 1), 0.8);
+      g.lineWidth = wid * R(0.75, 1.15);
+      g.beginPath(); g.moveTo(px - dx, py - dy); g.lineTo(px + dx, py + dy); g.stroke();
     }
 
     // sit exactly where the text sat: the spare room around the letters hangs outside the box
