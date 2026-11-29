@@ -1,0 +1,17 @@
+{
+  "name": "vjencanje",
+  "private": true,
+  "type": "module",
+  "description": "Filip & Maja, 24 April 2027: the wedding invitation site",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.6.1"
+  }
+}

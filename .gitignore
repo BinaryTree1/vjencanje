@@ -1,0 +1,5 @@
+# guests' answers are personal data and never go into git
+data/
+node_modules/
+.DS_Store
+.env

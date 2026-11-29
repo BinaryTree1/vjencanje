@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createServer } from '../server.mjs';
+import { composeMail } from '../lib/mail.mjs';
+
+// One trip through the real server: an answer goes in, a bad one is refused, the email copy goes out, and the couple's
+// list shows the totals. (The MySQL copy needs a running database: see the README for how it was checked.)
+test('an answer is stored and emailed, a bad one is refused, and the private list adds it up', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vjencanje-')), dataFile = path.join(dir, 'odgovori.jsonl');
+  const mailed = [];
+  const server = createServer({ dataFile, adminKey: 'tajna', mail: async (a, when) => { mailed.push(composeMail(a, when)); } });
+  await new Promise((r) => server.listen(0, r));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const post = (body) => fetch(base + '/api/rsvp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  try {
+    const good = { attending: true, guests: [{ name: 'Ana Horvat', meal: 'sve' }, { name: 'Marko Horvat', meal: 'vegetarijanski' }], allergies: 'orasi', accommodation: { people: 2, nights: ['sub-ned'] }, song: '', note: '<b>Sretno</b>', website: '' };
+    assert.equal((await post(good)).status, 200);
+    assert.equal((await post({ attending: true, guests: [{ name: 'A', meal: 'sve' }] })).status, 400, 'a one-letter name is refused');
+    assert.equal((await post({ ...good, accommodation: { people: 5, nights: ['sub-ned'] } })).status, 400, 'more beds than guests is refused');
+    assert.equal((await post({ ...good, guests: [{ name: 'Robot', meal: 'sve' }], website: 'http://spam' })).status, 200, 'a form-filler gets a quiet yes');
+
+    const saved = fs.readFileSync(dataFile, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    assert.equal(saved.length, 1, 'only the real answer is kept');
+    assert.deepEqual(saved[0].guests.map((g) => g.name), ['Ana Horvat', 'Marko Horvat']);
+    assert.deepEqual(saved[0].accommodation, { people: 2, nights: ['sub-ned'] });
+    assert.equal(mailed.length, 1, 'one email per real answer');
+    assert.equal(mailed[0].subject, 'Potvrda dolaska: Ana Horvat (2), dolazi');
+    assert.match(mailed[0].text, /2\. Marko Horvat \(vegetarijanski\)/);
+    assert.match(mailed[0].text, /Smještaj: za 2 os\., subota na nedjelju/);
+
+    assert.equal((await fetch(base + '/odgovori')).status, 404, 'the list is hidden without the key');
+    const page = await (await fetch(base + '/odgovori?kljuc=tajna')).text();
+    assert.match(page, /Gostiju dolazi: <b>2<\/b>/);
+    assert.match(page, /Smještaj, osoba: <b>2<\/b>/);
+    assert.ok(!page.includes('<b>Sretno</b>'), 'a guest note cannot inject markup into the list');
+    assert.equal((await fetch(base + '/')).status, 200);
+    assert.equal((await fetch(base + '/../server.mjs')).status, 404, 'files outside public/ are not served');
+  } finally { server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+});

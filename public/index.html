@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filip &amp; Maja · 24. travnja 2027.</title>
+<meta name="description" content="Pozivamo vas na naše vjenčanje: subota, 24. travnja 2027., Wedding Resort Corberon, Zaprešić.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEF0E6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- The painted story: six screens of scrolling over one sticky screen. -->
+<section class="story" data-story aria-label="Filip i Maja plešu u naslikanom vrtu">
+  <div class="stage" data-stage>
+    <div class="frame">
+      <canvas data-scene aria-hidden="true"></canvas>
+      <div class="wait" data-wait>
+        <p class="lbl">24 · 04 · 2027</p>
+        <p class="names">Filip &amp; Maja</p>
+        <p class="mut">Slika nastaje…</p>
+      </div>
+      <div class="scrim" data-capbar></div>
+      <div class="caps" data-capbar>
+        <div class="cap" data-cap="0">
+          <p class="lbl">24 · 04 · 2027</p>
+          <h1 class="names">Filip &amp; Maja</h1>
+          <p class="hint">Pomičite prema dolje i ples kreće
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </p>
+        </div>
+        <div class="cap" data-cap="1">
+          <p class="lbl">Dragi naši</p>
+          <p class="line">Pozivamo vas na naše vjenčanje</p>
+        </div>
+        <div class="cap" data-cap="2">
+          <p class="lbl">Kada</p>
+          <p class="line">Subota, 24. travnja 2027.</p>
+          <p class="sub">još <span data-days>…</span> dana</p>
+        </div>
+        <div class="cap" data-cap="3">
+          <p class="lbl">Gdje</p>
+          <p class="line">Wedding Resort Corberon</p>
+          <p class="sub">Zaprešić</p>
+        </div>
+        <div class="cap" data-cap="4">
+          <p class="lbl">Uz lampione</p>
+          <p class="line">Ples do zore</p>
+        </div>
+        <div class="dots" aria-hidden="true"><span data-dot></span><span data-dot></span><span data-dot></span><span data-dot></span><span data-dot></span></div>
+      </div>
+      <div class="invite" data-final>
+        <canvas data-deco="lilies" width="460" height="192" aria-hidden="true"></canvas>
+        <p class="lbl">Pozivamo vas na naše vjenčanje</p>
+        <p class="names">Filip &amp; Maja</p>
+        <div class="rule"></div>
+        <p class="when">subota, 24. travnja 2027.<br>Wedding Resort Corberon</p>
+        <p>Zaprešić</p>
+        <p class="more">Detalji i potvrda dolaska
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="page">
+
+  <!-- Shown only when the painted story cannot run (no WebGL): the invitation as plain text. -->
+  <header class="plain-head">
+    <canvas data-deco="pond" data-fade="bottom" width="880" height="340" aria-hidden="true"></canvas>
+    <p class="lbl">Pozivamo vas na naše vjenčanje</p>
+    <p class="names">Filip &amp; Maja</p>
+    <p class="when">subota, 24. travnja 2027.</p>
+  </header>
+
+  <section class="count" aria-label="Odbrojavanje do vjenčanja">
+    <div class="tile"><span class="num" data-count="d">…</span><span class="unit">dana</span></div>
+    <div class="tile"><span class="num" data-count="h">…</span><span class="unit">sati</span></div>
+    <div class="tile"><span class="num" data-count="m">…</span><span class="unit">minuta</span></div>
+    <div class="tile"><span class="num" data-count="s">…</span><span class="unit">sekundi</span></div>
+  </section>
+
+  <section class="card venue" id="gdje">
+    <canvas data-deco="pond" data-fade="none" width="800" height="192" aria-hidden="true"></canvas>
+    <div class="pad">
+      <p class="lbl">Gdje</p>
+      <h2 class="h">Wedding Resort Corberon</h2>
+      <p class="mut">[adresa], Zaprešić</p>
+      <div class="actions">
+        <a class="btn2" href="https://www.google.com/maps/search/?api=1&amp;query=Wedding%20Resort%20Corberon" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Karta</a>
+        <a class="btn2" href="https://waze.com/ul?q=Wedding%20Resort%20Corberon&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+        <button class="btn2" type="button" data-calendar>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg>U kalendar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card pad" id="raspored">
+    <p class="lbl">Raspored</p>
+    <h2 class="h">Od jutra do lampiona</h2>
+    <ol class="timeline">
+      <li><span class="time">[vrijeme]</span><span class="what">Okupljanje gostiju</span><span class="mut">Piće dobrodošlice u vrtu</span></li>
+      <li><span class="time">[vrijeme]</span><span class="what">Vjenčanje</span><span class="mut">Obred na otvorenom</span></li>
+      <li><span class="time">[vrijeme]</span><span class="what">Večera i prvi ples</span><span class="mut">U svečanoj dvorani</span></li>
+      <li><span class="time">[vrijeme]</span><span class="what">Zabava</span><span class="mut">Do zore</span></li>
+    </ol>
+  </section>
+
+  <section class="info" id="dobro-je-znati">
+    <p class="lbl center">Dobro je znati</p>
+    <div class="grid">
+      <div class="card tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l4 3 4-3 4 4-3 3v9H7v-9L4 8z"></path></svg>
+        <h3>Odijevanje</h3><p class="mut">[svečano, vrt je travnat]</p>
+      </div>
+      <div class="card tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"></rect><path d="M3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-4 0M12 7c2-4 6-3 4 0"></path></svg>
+        <h3>Darovi</h3><p class="mut">[tekst o darovima]</p>
+      </div>
+      <div class="card tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"></path><circle cx="7" cy="11" r="1.6"></circle></svg>
+        <h3>Smještaj</h3><p class="mut">[hoteli u blizini]. Smještaj možete zatražiti u potvrdi dolaska.</p>
+      </div>
+      <div class="card tip">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16M4 16h16v3H4z"></path><circle cx="8" cy="16" r="1"></circle><circle cx="16" cy="16" r="1"></circle></svg>
+        <h3>Parking</h3><p class="mut">[uz resort, prijevoz iz Zagreba]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="potvrda">
+    <div class="intro">
+      <p class="lbl">Potvrda dolaska</p>
+      <h2 class="h">Četiri kratka koraka</h2>
+      <p class="mut">Molimo odgovorite do [datum].</p>
+      <div class="bars" aria-hidden="true"><span data-bar></span><span data-bar></span><span data-bar></span><span data-bar></span></div>
+    </div>
+
+    <form class="card pad steps" data-rsvp novalidate>
+      <!-- not for people: a field only automated form-fillers complete -->
+      <label class="trap" aria-hidden="true">Web stranica<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+
+      <fieldset data-step="1">
+        <legend><span class="n">1</span><span><span class="mut small" data-stepof></span><span class="q">Dolazite li?</span></span></legend>
+        <label class="opt big"><input type="radio" name="attending" value="da"><span><span class="strong">Dolazim s veseljem</span><span class="mut small">Jedva čekamo</span></span></label>
+        <label class="opt big"><input type="radio" name="attending" value="ne"><span><span class="strong">Nažalost, ne mogu doći</span><span class="mut small">Nedostajat ćete nam</span></span></label>
+      </fieldset>
+
+      <fieldset data-step="2" hidden>
+        <legend><span class="n">2</span><span><span class="mut small" data-stepof></span><span class="q" data-who-title>Tko dolazi?</span></span></legend>
+        <div class="between" data-count-row>
+          <span class="strong small">Broj osoba</span>
+          <span class="stepper"><button class="btn2 round" type="button" data-less aria-label="Jedna osoba manje">−</button><output class="num" data-guests aria-live="polite">2</output><button class="btn2 round" type="button" data-more aria-label="Jedna osoba više">+</button></span>
+        </div>
+        <div class="stack" data-names></div>
+      </fieldset>
+
+      <fieldset data-step="3" hidden>
+        <legend><span class="n">3</span><span><span class="mut small" data-stepof></span><span class="q">Što jedete?</span></span></legend>
+        <div class="stack" data-meals></div>
+        <label class="field">Alergije<input class="in" type="text" name="allergies" maxlength="300" placeholder="npr. orašasti plodovi"></label>
+      </fieldset>
+
+      <fieldset data-step="4" hidden>
+        <legend><span class="n">4</span><span><span class="mut small" data-stepof></span><span class="q">Još nešto?</span></span></legend>
+        <div class="stay" data-stay-box>
+          <label class="opt big"><input type="checkbox" name="stay"><span><span class="strong">Dodaj smještaj</span><span class="mut small">Trebamo prenoćište, javite nam se s prijedlogom</span></span></label>
+          <div class="stack" data-stay-more hidden>
+            <div class="between">
+              <span class="strong small">Smještaj za</span>
+              <span class="stepper"><button class="btn2 round" type="button" data-stay-less aria-label="Jedna osoba manje">−</button><output class="num" data-stay-people aria-live="polite">2</output><button class="btn2 round" type="button" data-stay-more-btn aria-label="Jedna osoba više">+</button></span>
+            </div>
+            <div class="field">Koje noći?
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="night" value="pet-sub">Petak na subotu</label>
+                <label class="chip"><input type="checkbox" name="night" value="sub-ned" checked>Subota na nedjelju</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <label class="field" data-song>Pjesma koja vas diže na ples<input class="in" type="text" name="song" maxlength="120"></label>
+        <label class="field">Poruka mladencima<textarea class="in" name="note" rows="3" maxlength="600"></textarea></label>
+      </fieldset>
+
+      <p class="error" data-error role="alert" hidden></p>
+      <div class="nav">
+        <button class="btn2" type="button" data-back hidden>Natrag</button>
+        <button class="btn" type="button" data-next>Dalje</button>
+      </div>
+    </form>
+
+    <div class="card pad thanks" data-thanks hidden tabindex="-1">
+      <span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <p class="q" data-thanks-title>Hvala!</p>
+      <p class="mut" data-thanks-text></p>
+      <div class="actions center">
+        <button class="btn2" type="button" data-calendar>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg>Dodaj u kalendar</button>
+        <button class="btn2" type="button" data-again>Promijeni odgovor</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="mut">Pitanja: Filip [telefon] · Maja [telefon]</p>
+    <p class="names small-names">Filip &amp; Maja</p>
+    <p class="credit">Slika je nadahnuta Claudeom Monetom. Pokret plesa: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu. Likovi: Microsoft Rocketbox Avatar Library (MIT).</p>
+    <canvas data-deco="pond" width="880" height="360" aria-hidden="true"></canvas>
+  </footer>
+</main>
+
+<!-- The painting itself (about 0.6 MB) is fetched by site.js after the page is readable. -->
+<script src="js/deco.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/rsvp.js" defer></script>
+</body>
+</html>
