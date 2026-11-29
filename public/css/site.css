@@ -33,12 +33,6 @@ a { color: var(--ink); }
 .strong { font-weight: 500; }
 .center { text-align: center; justify-content: center; }
 
-/* brushed lettering (letters.js): the words stay as real text for readers and machines, the canvas shows them painted */
-[data-brush] canvas.brush-ink { display: none; max-width: none; }
-.brushed canvas.brush-ink { display: block; }
-.brushed { align-self: stretch; }   /* takes the full line, so the painted words centre or align like the text did */
-.brushed .brush-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
 /* ---------- the painted story ---------- */
 .story { position: relative; height: 640vh; height: 640svh; }           /* 6.4 screens: five chapters, then the invitation */
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; justify-content: center; background: var(--ground); }
