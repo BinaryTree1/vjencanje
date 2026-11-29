@@ -15,9 +15,13 @@
       const PACE = 0.42, STOPS = [0.4, 2.1, 5.1, 6.9, 9.9, 12.9, 14.1];
       const RESTS = [0.4, 1.0, 2.1, 3.3, 5.1, 5.7, 6.9, 9.3, 9.9, 11.7, 12.9, 13.5, 14.1];
       const danceAt = (c) => { const i = Math.max(0, Math.min(STOPS.length - 2, Math.floor(c))); return STOPS[i] + (STOPS[i + 1] - STOPS[i]) * Math.max(0, Math.min(1, c - i)); };
-      const painter = P.create(T, canvas, this._style());
+      // The strokes are laid out for the shape of this screen. Large screens get more strokes, up to a limit; past it
+      // the strokes simply grow, which is the chunky look of the painting on a desktop.
+      const cw = canvas.clientWidth || 390, ch = canvas.clientHeight || 844, grow = Math.sqrt(Math.max(1, (cw * ch) / (2.6 * 390 * 844)));
+      const painter = P.create(T, canvas, Object.assign(this._style(), { gridW: cw / grow, gridH: ch / grow }));
       const { camera, U } = painter;
       const world = this._world(T, P, painter);
+      const postcards = this._postcards(painter, world, grow);
       const fig = world.fig, KEYS = world.keys, O = world.orbit;
       let revealAt = -1, loaded = false;
       fig.ready.then(() => { loaded = true; });
@@ -25,7 +29,7 @@
       const caps = P.captions(root);
       const camPos = new T.Vector3(), look = new T.Vector3(), orb = new T.Vector3(), cenV = new T.Vector3();
       const clock = new T.Clock();
-      let raf = 0, lastW = 0, lastH = 0, visible = true, raw = 0, cs = 0, danced = 0, rate = 0, mb = 0, idle = 0, lastRaw = -1, still = 0;
+      let raf = 0, frame = 0, lastW = 0, lastH = 0, visible = true, raw = 0, cs = 0, danced = 0, rate = 0, mb = 0, idle = 0, lastRaw = -1, still = 0;
       // chapters are one screen of scrolling each, counted from where the story section starts on the page
       const onScroll = () => { raw = (window.scrollY - (root.getBoundingClientRect().top + window.scrollY)) / (stage.clientHeight || window.innerHeight || 844); };
       window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll(); cs = Math.max(0, Math.min(MAXC, raw));
@@ -35,9 +39,11 @@
 
       const tick = () => {
         raf = requestAnimationFrame(tick);
-        const dt = Math.min(clock.getDelta(), 0.05);
-        if (!visible || dt <= 0) return;
-        const t = clock.elapsedTime;
+        const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+        if (dt <= 0) return;
+        // the pictures on the page borrow the renderer: every frame while the story is out of sight, every third otherwise
+        if ((!visible || ++frame % 3 === 0) && postcards.paintNext(t)) lastW = 0;
+        if (!visible) return;
         const w = canvas.clientWidth || 390, h = canvas.clientHeight || 844;
         if (w !== lastW || h !== lastH) { lastW = w; lastH = h; painter.resize(w, h); }
         const goal = Math.max(0, Math.min(MAXC, raw));
@@ -83,6 +89,51 @@
     }
 
     // How the picture is painted: short soft dabs of broken colour that shimmer a little.
+    // The small pictures further down the page (<canvas data-paint="name">) are painted by the same engine: the garden
+    // seen from another spot at another time of day. Each one paints itself in when it first comes into view and then
+    // stays alive (strokes shimmer, water moves, lanterns flicker). They share the story's renderer, one picture per
+    // frame, so they cost nothing while out of sight. Returns { paintNext(t) }: true when it used the renderer.
+    _postcards(painter, world, strokeScale) {
+      const { renderer, camera, U } = painter, sm = window.WeddingPaint.sm;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cards = Array.prototype.map.call(document.querySelectorAll('canvas[data-paint]'), (cv) => ({ cv, shot: world.shots[cv.getAttribute('data-paint')], still: calm || cv.hasAttribute('data-still'), seen: false, since: -1, done: false }))
+        .filter((c) => c.shot);
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const c = cards.find((x) => x.cv === e.target); if (c) c.seen = e.isIntersecting; }), { rootMargin: '60px' });
+      cards.forEach((c) => { io.observe(c.cv); const g = c.cv.getContext('2d'); g.clearRect(0, 0, c.cv.width, c.cv.height); });
+      const paint = (c, t) => {
+        const cv = c.cv, w = Math.round(cv.clientWidth), h = Math.round(cv.clientHeight);
+        if (!w || !h) return false;
+        if (c.since < 0) c.since = t;
+        const keep = U.uKeep.value.w, shown = world.fig.group.visible;
+        painter.resize(w, h);
+        U.uPx.value = strokeScale; U.uFade.value = 0; U.uKeep.value.w = 0;
+        U.uReveal.value = c.still ? 1 : sm(0, 1.8, t - c.since);
+        camera.clearViewOffset(); camera.fov = c.shot.f; camera.position.copy(c.shot.p); camera.lookAt(c.shot.l); camera.updateProjectionMatrix();
+        world.fig.group.visible = false; renderer.shadowMap.autoUpdate = false; // the couple is not in these views
+        world.update(t, c.shot.c, c.shot.p, c.shot.l);
+        painter.render(t);
+        world.fig.group.visible = shown; renderer.shadowMap.autoUpdate = true; U.uKeep.value.w = keep;
+        const src = renderer.domElement;
+        if (cv.width !== src.width || cv.height !== src.height) { cv.width = src.width; cv.height = src.height; }
+        const g = cv.getContext('2d'), W = cv.width, H = cv.height, edge = cv.getAttribute('data-fade') || 'top';
+        g.globalCompositeOperation = 'copy'; g.drawImage(src, 0, 0);
+        // edges melt into the page
+        g.globalCompositeOperation = 'destination-in';
+        if (edge === 'round') { g.save(); g.translate(W / 2, H / 2); g.scale(W / 2, H / 2); const gr = g.createRadialGradient(0, 0, 0.35, 0, 0, 1); gr.addColorStop(0, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(-1, -1, 2, 2); g.restore(); }
+        else if (edge !== 'none') { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, edge === 'bottom' ? '#000' : 'rgba(0,0,0,0)'); gr.addColorStop(0.4, '#000'); gr.addColorStop(0.65, '#000'); gr.addColorStop(1, edge === 'top' ? '#000' : 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+        g.globalCompositeOperation = 'source-over';
+        if (c.still) c.done = true;
+        return true;
+      };
+      let turn = 0;
+      return {
+        paintNext(t) {
+          for (let k = 0; k < cards.length; k++) { const c = cards[(turn + k) % cards.length]; if (c.seen && !c.done && paint(c, t)) { turn = (turn + k + 1) % cards.length; return true; } }
+          return false;
+        },
+      };
+    }
+
     _style() {
       return {
         ground: 0xEEF0E6, brush: 'dab', sat: 1.14, contrast: 1.0, impasto: 0.35, weave: 0.06, under: 0.92, keep: [0.03, 0.25, 0.06],
@@ -265,6 +316,13 @@
       return {
         fig,
         orbit: { from: 0.55, to: -0.5, dist: 5.1, camY: 2.0, lookY: 1.1, fov: 42 },
+        // views for the small pictures on the page: c is the story chapter whose light they take, f the height of the view in degrees
+        shots: {
+          bridge: { c: 2, p: V(0.6, 1.5, -4.4), l: V(0, 1.25, -10.5), f: 26 },
+          lanterns: { c: 4, p: V(-0.8, 1.4, -4.4), l: V(0, 2.0, -10.5), f: 36 },
+          lilies: { c: 0, p: V(0.2, 2.3, -5.4), l: V(0, 0, -7.4), f: 30 },
+          raft: { c: 0, p: V(0, 3.2, -5.0), l: V(0, 0, -7.7), f: 38 },
+        },
         keys: [
           { c: 2, p: V(0, 3.9, 8.8), l: V(0, 1.6, -4), f: 52 },
           { c: 3, p: V(3.6, 2.6, 7.6), l: V(-0.9, 1.6, -4), f: 48 },

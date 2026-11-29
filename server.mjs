@@ -36,7 +36,9 @@ export function createServer({ dataFile = path.join(ROOT, 'data', 'odgovori.json
     fs.stat(file, (err, st) => {
       if (err || !st.isFile()) return send(res, 404, 'Stranica nije pronađena.', { 'Content-Type': 'text/plain; charset=utf-8' });
       const type = TYPES[path.extname(file)] || 'application/octet-stream';
-      const headers = { 'Content-Type': type, 'Cache-Control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=3600' };
+      // browsers keep their copy but ask each time whether it is still current, so an edit shows up at once
+      const stamp = new Date(Math.floor(st.mtimeMs / 1000) * 1000), headers = { 'Content-Type': type, 'Cache-Control': 'no-cache', 'Last-Modified': stamp.toUTCString() };
+      if (new Date(req.headers['if-modified-since'] || 0) >= stamp) return send(res, 304, null, headers);
       // text files travel compressed (Brotli where the browser takes it), which is most of what keeps the site light
       const accepts = req.headers['accept-encoding'] || '', how = !/^text\//.test(type) ? '' : /\bbr\b/.test(accepts) ? 'br' : /\bgzip\b/.test(accepts) ? 'gzip' : '';
       if (!how) return fs.createReadStream(file).on('error', () => res.destroy()).pipe(res.writeHead(200, { ...headers, 'Content-Length': st.size }));

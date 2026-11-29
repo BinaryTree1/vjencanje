@@ -146,6 +146,9 @@
     const o = Object.assign({
       ground: 0xEDE3CC, maxPR: 1.5, fov: 42, near: 0.1, far: 400, brush: 'bristle',
       sat: 1.15, contrast: 1.06, impasto: 0.55, weave: 0.07, under: 0.9, underMul: 1, spark: 0,
+      // gridW x gridH: the picture size the strokes are laid out for (stroke sizes below are in these units). A phone
+      // screen by default; a wide screen passes its own shape so the strokes stay evenly spread.
+      gridW: 390, gridH: 844,
       // keep: [from, to, softness] in screen height (0 bottom, 1 top): a band of the picture that stays when uFade takes the rest away
       keep: null,
       edge: 9, angJit: 0.3, flowScale: 2.4, flowAmp: 2.6, flowBase: 0.2, flowSpeed: 0.02, hue: 0.07, val: 0.2, boil: 0.8,
@@ -179,7 +182,7 @@
     under.frustumCulled = false; under.renderOrder = 0; post.add(under);
     const R = rng(20270424), disposables = [quad, brush, rt, under.material];
     o.layers.forEach((L, li) => {
-      const nx = Math.ceil(390 / L.step), ny = Math.ceil(844 / L.step), n = nx * ny;
+      const nx = Math.ceil(o.gridW / L.step), ny = Math.ceil(o.gridH / L.step), n = nx * ny;
       const pos = new Float32Array(n * 2), seed = new Float32Array(n * 4), idx = new Uint32Array(n);
       for (let i = 0; i < n; i++) idx[i] = i;
       for (let i = n - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)), s = idx[i]; idx[i] = idx[j]; idx[j] = s; }
@@ -204,7 +207,7 @@
 
     return {
       renderer, scene, camera, U, PR,
-      resize(w, h) { renderer.setSize(w, h, false); rt.setSize(Math.round(w), Math.round(h)); U.uRes.value.set(w, h); U.uPx.value = w / 390; camera.aspect = w / h; camera.updateProjectionMatrix(); },
+      resize(w, h) { renderer.setSize(w, h, false); rt.setSize(Math.round(w), Math.round(h)); U.uRes.value.set(w, h); U.uPx.value = w / o.gridW; camera.aspect = w / h; camera.updateProjectionMatrix(); },
       render(t) { U.uTime.value = t; weave.material.uniforms.uWeave.value = o.weave * (1 - U.uFade.value); renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(post, ortho); },
       dispose() { disposables.forEach((d) => d.dispose()); renderer.dispose(); },
     };
