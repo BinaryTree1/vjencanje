@@ -46,7 +46,7 @@
     // 2. soft dabs laid over them, each one centred inside a letter: short, round-ended, turned this way and that,
     //    a shade lighter or darker and a touch bluer or greener. Inside they give the ink the mottled look of paint;
     //    at the sides their round ends reach the outline and here and there a hair past it, so the edge is soft, not cut.
-    const stencil = m.getImageData(0, 0, W, H).data, step = Math.max(1.5, size * 0.03), len = size * 0.048, wid = size * 0.03, e = Math.max(1, Math.round(size * 0.013));
+    const stencil = m.getImageData(0, 0, W, H).data, step = Math.max(1.5, size * 0.03), len = size * 0.042, wid = size * 0.028, e = Math.max(1, Math.round(size * 0.028));
     const ink = (x, y) => x >= 0 && y >= 0 && x < W && y < H && stencil[(y * W + x) * 4 + 3] > 150;
     g.lineCap = 'round';
     for (let pass = 0; pass < 2; pass++) for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
