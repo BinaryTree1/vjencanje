@@ -7,9 +7,9 @@
   --paper: #FFFDF6;
   --card: #F6F7F0;
   --cream: #FBF8EE;
-  /* two typefaces only: a brush-pen script for the names and main headings, one plain face for everything else */
-  --script: 'Marck Script', 'Snell Roundhand', cursive;
-  --sans: 'Jost', system-ui, sans-serif;
+  /* one typeface for the whole page: a tidy handwriting that stays readable in small text and in the form.
+     Light for text, medium for emphasis and headings, semi-bold for the names. */
+  --hand: 'Playpen Sans', 'Segoe Print', 'Bradley Hand', cursive;
   /* Outlines are never quite straight: these uneven corner curves bow every edge a little, as a pen would. */
   --wob-a: 255px 18px 225px 18px / 18px 225px 18px 255px;
   --wob-b: 18px 225px 18px 255px / 255px 18px 225px 18px;
@@ -18,7 +18,7 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; overflow-x: hidden; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--hand); font-weight: 300; font-size: 16px; line-height: 1.5; overflow-x: hidden; }
 p, h1, h2, h3, ol, fieldset { margin: 0; padding: 0; }
 fieldset { border: 0; min-width: 0; }
 canvas { display: block; }
@@ -26,9 +26,9 @@ a { color: var(--ink); }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
-.lbl { font-size: 12px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--green); }
-.h { font-family: var(--script); font-weight: 400; font-size: 31px; line-height: 1.15; }
-.names { font-family: var(--script); font-weight: 400; line-height: 1.15; }
+.lbl { font-size: 15px; font-weight: 400; color: var(--green); }
+.h { font-weight: 500; font-size: 26px; line-height: 1.2; }
+.names { font-weight: 600; line-height: 1.15; }
 .mut { font-size: 14px; color: var(--muted); }
 .small { font-size: 13px; }
 .strong { font-weight: 500; }
@@ -44,29 +44,29 @@ a { color: var(--ink); }
 }
 /* shown until the painting has loaded */
 .wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; transition: opacity .8s; pointer-events: none; }
-.wait .names { font-size: clamp(44px, 13.6vw, 56px); }
+.wait .names { font-size: clamp(36px, 11.2vw, 46px); }
 .story-on .wait { opacity: 0; }
 .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; opacity: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(14, 30, 44, 0), rgba(14, 30, 44, .62) 26%, rgba(14, 30, 44, .84) 52%, rgba(14, 30, 44, .95)); }
 .caps { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; opacity: 0; pointer-events: none; color: var(--cream); text-align: center; text-shadow: 0 1px 14px rgba(8, 18, 30, .55); }
 .cap { position: absolute; left: 16px; right: 16px; bottom: calc(64px + env(safe-area-inset-bottom)); opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.cap .lbl { color: #F6E7A8; font-size: 13px; }
-.cap .names { font-size: clamp(42px, 13.2vw, 54px); }
-.cap .line { font-family: var(--script); font-weight: 400; font-size: clamp(28px, 8.6vw, 36px); line-height: 1.15; }
+.cap .lbl { color: #F6E7A8; font-size: 15px; }
+.cap .names { font-size: clamp(34px, 10.6vw, 44px); }
+.cap .line { font-weight: 500; font-size: clamp(23px, 7vw, 29px); line-height: 1.2; }
 .cap .sub, .cap .hint { font-size: 16px; color: #E6EAE2; }
 .cap .hint { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-top: 6px; }
 .dots { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
 .dots span { width: 7px; height: 7px; border-radius: 50%; background: #F6E7A8; opacity: .38; transition: opacity .3s, transform .3s; }
 .invite { position: absolute; inset: 0; opacity: 0; visibility: hidden; padding: 40px 28px 24vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; pointer-events: none; }
 .invite canvas[data-deco] { width: 230px; height: 96px; }
-.invite .names { font-size: clamp(44px, 13.6vw, 56px); }
+.invite .names { font-size: clamp(36px, 11.2vw, 46px); }
 .invite .rule { width: 56px; height: 1px; background: #4F7340; }
-.invite .when { font-size: 20px; line-height: 1.4; }
+.invite .when { font-size: 19px; font-weight: 400; line-height: 1.4; }
 .invite .more { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
 
 /* without the story (no WebGL) the invitation is shown as plain text instead */
 .plain-head { display: none; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding-bottom: 12px; }
 .plain-head canvas[data-deco] { width: 100%; height: 170px; }
-.plain-head .names { font-size: 52px; }
+.plain-head .names { font-size: 44px; }
 .plain-head .when { font-size: 19px; }
 .no-story .story { display: none; }
 .no-story .plain-head { display: flex; }
@@ -175,7 +175,7 @@ textarea.in { padding: 12px 16px; resize: none; }
 /* the page ends in water lilies from edge to edge */
 .foot { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-top: 34px; }
 .foot p { padding: 0 32px; }
-.foot .small-names { font-size: 36px; margin-top: 6px; }
+.foot .small-names { font-size: 30px; margin-top: 6px; }
 .foot .credit { font-size: 11px; line-height: 1.5; color: #566474; max-width: 720px; }
 .foot canvas[data-deco] { width: 100%; height: 210px; margin-top: 10px; }
 
@@ -186,9 +186,9 @@ textarea.in { padding: 12px 16px; resize: none; }
   .scrim { height: 40%; }
   .caps { height: 300px; }
   .cap { left: 0; right: 0; margin: 0 auto; max-width: 900px; bottom: 66px; gap: 8px; }
-  .cap .lbl { font-size: 15px; }
-  .cap .names { font-size: 84px; }
-  .cap .line { font-size: 50px; }
+  .cap .lbl { font-size: 18px; }
+  .cap .names { font-size: 70px; }
+  .cap .line { font-size: 42px; }
   .cap .sub { font-size: 20px; }
   .cap .hint { font-size: 17px; margin-top: 8px; }
   .cap .hint svg { width: 19px; height: 19px; }
@@ -196,7 +196,7 @@ textarea.in { padding: 12px 16px; resize: none; }
   .dots span { width: 9px; height: 9px; }
   .invite { padding-bottom: 27vh; }
   .invite canvas[data-deco] { width: 300px; height: 124px; }
-  .invite .names { font-size: 78px; }
+  .invite .names { font-size: 64px; }
   .invite .when { font-size: 23px; }
 
   .page { max-width: none; padding: 80px 0 0; gap: 120px; }
@@ -212,7 +212,7 @@ textarea.in { padding: 12px 16px; resize: none; }
   .venue::after { display: none; }
   .venue canvas[data-deco] { height: 440px; border-radius: var(--wob-a); }
   .venue .pad { padding: 0; gap: 12px; }
-  .venue .h { font-size: 48px; }
+  .venue .h { font-size: 40px; }
   .venue .mut { font-size: 17px; }
   #raspored { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
   #raspored canvas[data-deco] { order: 2; border-radius: var(--wob-c); }
@@ -229,10 +229,10 @@ textarea.in { padding: 12px 16px; resize: none; }
   .tip .mut { font-size: 15px; }
 
   .page > .rsvp { width: min(620px, calc(100% - 112px)); }
-  .rsvp .h { font-size: 42px; }
+  .rsvp .h { font-size: 36px; }
   .pad { padding: 30px 30px; }
   .foot { margin-top: 110px; }
-  .foot .small-names { font-size: 48px; }
+  .foot .small-names { font-size: 40px; }
   .foot canvas[data-deco] { height: 360px; margin-top: 26px; }
 }
 
