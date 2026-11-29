@@ -33,6 +33,12 @@ a { color: var(--ink); }
 .strong { font-weight: 500; }
 .center { text-align: center; justify-content: center; }
 
+/* brushed lettering (letters.js): the words stay as real text for readers and machines, the canvas shows them painted */
+[data-brush] canvas.brush-ink { display: none; max-width: none; }
+.brushed canvas.brush-ink { display: block; }
+.brushed { align-self: stretch; }   /* takes the full line, so the painted words centre or align like the text did */
+.brushed .brush-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* ---------- the painted story ---------- */
 .story { position: relative; height: 640vh; height: 640svh; }           /* 6.4 screens: five chapters, then the invitation */
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; justify-content: center; background: var(--ground); }
@@ -56,7 +62,7 @@ a { color: var(--ink); }
 .dots { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
 .dots span { width: 7px; height: 7px; border-radius: 50%; background: #F6E7A8; opacity: .38; transition: opacity .3s, transform .3s; }
 .invite { position: absolute; inset: 0; opacity: 0; visibility: hidden; padding: 40px 28px 24vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; pointer-events: none; }
-.invite canvas { width: 230px; height: 96px; }
+.invite canvas[data-deco] { width: 230px; height: 96px; }
 .invite .names { font-size: clamp(54px, 17vw, 68px); }
 .invite .rule { width: 56px; height: 1px; background: #4F7340; }
 .invite .when { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.15; }
@@ -64,7 +70,7 @@ a { color: var(--ink); }
 
 /* without the story (no WebGL) the invitation is shown as plain text instead */
 .plain-head { display: none; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding-bottom: 12px; }
-.plain-head canvas { width: 100%; height: 170px; }
+.plain-head canvas[data-deco] { width: 100%; height: 170px; }
 .plain-head .names { font-size: 62px; }
 .plain-head .when { font-family: var(--serif); font-size: 24px; }
 .no-story .story { display: none; }
@@ -99,7 +105,7 @@ svg { overflow: visible; }
 .tile .unit { font-size: 12px; color: var(--muted); }
 
 .venue { overflow: hidden; }
-.venue canvas { width: 100%; height: 118px; }
+.venue canvas[data-deco] { width: 100%; height: 118px; }
 .venue .pad { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; }
 
 .timeline { list-style: none; margin-top: 14px; display: flex; flex-direction: column; }
@@ -176,7 +182,7 @@ textarea.in { padding: 12px 16px; resize: none; }
 .foot p { padding: 0 32px; }
 .foot .small-names { font-size: 40px; margin-top: 6px; }
 .foot .credit { font-size: 11px; line-height: 1.5; color: #566474; max-width: 720px; }
-.foot canvas { width: 100%; height: 210px; margin-top: 10px; }
+.foot canvas[data-deco] { width: 100%; height: 210px; margin-top: 10px; }
 
 /* ---------- wide screens: the painting fills the window; below it, large pictures beside the text, one section at a time ---------- */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
@@ -194,7 +200,7 @@ textarea.in { padding: 12px 16px; resize: none; }
   .dots { bottom: 32px; gap: 12px; }
   .dots span { width: 9px; height: 9px; }
   .invite { padding-bottom: 27vh; }
-  .invite canvas { width: 300px; height: 124px; }
+  .invite canvas[data-deco] { width: 300px; height: 124px; }
   .invite .names { font-size: 92px; }
   .invite .when { font-size: 32px; }
 
@@ -209,12 +215,12 @@ textarea.in { padding: 12px 16px; resize: none; }
   /* venue and schedule: no card, a large picture on one side and the words on the other, sides alternating */
   .venue { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; background: none; overflow: visible; }
   .venue::after { display: none; }
-  .venue canvas { height: 440px; border-radius: var(--wob-a); }
+  .venue canvas[data-deco] { height: 440px; border-radius: var(--wob-a); }
   .venue .pad { padding: 0; gap: 12px; }
   .venue .h { font-size: 54px; }
   .venue .mut { font-size: 17px; }
   #raspored { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
-  #raspored canvas { order: 2; border-radius: var(--wob-c); }
+  #raspored canvas[data-deco] { order: 2; border-radius: var(--wob-c); }
   .timeline { margin-top: 22px; }
   .timeline li { padding-bottom: 24px; }
   .timeline .time { font-size: 26px; }
@@ -232,7 +238,7 @@ textarea.in { padding: 12px 16px; resize: none; }
   .pad { padding: 30px 30px; }
   .foot { margin-top: 110px; }
   .foot .small-names { font-size: 56px; }
-  .foot canvas { height: 360px; margin-top: 26px; }
+  .foot canvas[data-deco] { height: 360px; margin-top: 26px; }
 }
 
 /* ---------- life in the components (only when scripts run, and not for people who asked for less motion) ---------- */
