@@ -8,7 +8,9 @@
     // Runs the story. root is the tall scroll section, stage the screen-high sticky box inside it, canvas the painting.
     _build(canvas, root, stage, T, P) {
       const sm = P.sm, lerp = (a, b, k) => a + (b - a) * k;
-      const END = 4.45, MAXC = 5.4, SHIFT = 64;
+      const END = 4.45, MAXC = 5.4;
+      // how far the picture is lifted so the captions never cover the couple; wide screens have taller captions
+      const SHIFT = canvas.clientWidth > canvas.clientHeight ? 84 : 64;
       // Music box: scrolling winds the dance, which then plays out at a slow, even pace (PACE of the recorded speed).
       // STOPS is the moment of the recording reached at each chapter; RESTS are the moments with a graceful pose:
       // when the reader stops scrolling, the dance carries on to the nearest one and holds it.
