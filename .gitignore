@@ -3,3 +3,5 @@ data/
 node_modules/
 .DS_Store
 .env
+# recordings of the site, made for sharing
+video/
