@@ -37,7 +37,7 @@
   // "Add to calendar": the church ceremony, 16:00 to 17:00 in floating local time; the description points on to the party.
   const ICS = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Maja i Filip//Vjencanje//HR', 'BEGIN:VEVENT', 'UID:vjencanje-filip-maja-2027',
     'DTSTAMP:20270101T000000Z', 'DTSTART:20270424T160000', 'DTEND:20270424T170000', 'SUMMARY:Vjenčanje Maje i Filipa',
-    'LOCATION:Crkva sv. Blaža\\, Prilaz Gjure Deželića 64\\, Zagreb', 'DESCRIPTION:Nakon vjenčanja slavlje na Wedding Resortu Corberon\\, Mačkovec\\, Brdovec.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    'LOCATION:Crkva sv. Blaža\\, Prilaz Gjure Deželića 64\\, Zagreb', 'DESCRIPTION:Nakon vjenčanja slavlje u Wedding Resortu Corberon\\, Mačkovec\\, Brdovec.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   document.querySelectorAll('[data-calendar]').forEach((btn) => btn.addEventListener('click', () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ICS], { type: 'text/calendar' }));

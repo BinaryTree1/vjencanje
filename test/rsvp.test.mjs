@@ -41,7 +41,7 @@ test('an answer is stored and emailed, a bad one is refused, and the private lis
     const page = await (await fetch(base + '/odgovori?kljuc=tajna')).text();
     assert.match(page, /Gostiju dolazi: <b>3<\/b>/);
     assert.match(page, /Djece: <b>1<\/b><\/li><li>U krilu: <b>1<\/b>/);
-    assert.match(page, /Smještaj, osoba: <b>2<\/b><\/li><li>Prijevoz do Corberona: <b>0<\/b><\/li><li>Prijevoz u grad: <b>3<\/b>/);
+    assert.match(page, /Smještaj, osoba: <b>2<\/b><\/li><li>Prijevoz do Corberonea: <b>0<\/b><\/li><li>Prijevoz u grad: <b>3<\/b>/);
     assert.ok(!page.includes('<b>Sretno</b>'), 'a guest note cannot inject markup into the list');
     assert.equal((await fetch(base + '/')).status, 200);
     assert.equal((await fetch(base + '/../server.mjs')).status, 404, 'files outside public/ are not served');
