@@ -34,14 +34,20 @@
   tick();
   setInterval(tick, 1000);
 
-  // "Add to calendar": the church ceremony, 16:00 to 17:00 in floating local time; the description points on to the party.
-  const ICS = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Maja i Filip//Vjencanje//HR', 'BEGIN:VEVENT', 'UID:vjencanje-filip-maja-2027',
-    'DTSTAMP:20270101T000000Z', 'DTSTART:20270424T160000', 'DTEND:20270424T170000', 'SUMMARY:Vjenčanje Maje i Filipa',
-    'LOCATION:Crkva sv. Blaža\\, Prilaz Gjure Deželića 64\\, Zagreb', 'DESCRIPTION:Nakon vjenčanja slavlje u Wedding Resortu Corberon\\, Mačkovec\\, Brdovec.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  // "Add to calendar", in floating local time: the church ceremony (16:00 to 17:00) and the party at Corberon (18:00 till
+  // dawn). A button names its event in data-calendar; one without a name (on the RSVP thank-you card) adds both.
+  const EVENTS = {
+    crkva: ['UID:vjencanje-filip-maja-2027', 'DTSTART:20270424T160000', 'DTEND:20270424T170000', 'SUMMARY:Vjenčanje Maje i Filipa',
+      'LOCATION:Crkva sv. Blaža\\, Prilaz Gjure Deželića 64\\, Zagreb', 'DESCRIPTION:Nakon vjenčanja slavlje u Wedding Resortu Corberon.'],
+    corberon: ['UID:slavlje-filip-maja-2027', 'DTSTART:20270424T180000', 'DTEND:20270425T060000', 'SUMMARY:Slavlje Maje i Filipa',
+      'LOCATION:Wedding Resort Corberon\\, Mačkovec\\, Brdovec', 'DESCRIPTION:S našim gostima plešemo do zore.'],
+  };
+  const ics = (keys) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Maja i Filip//Vjencanje//HR',
+    ...keys.flatMap((k) => ['BEGIN:VEVENT', 'DTSTAMP:20270101T000000Z', ...EVENTS[k], 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
   document.querySelectorAll('[data-calendar]').forEach((btn) => btn.addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ICS], { type: 'text/calendar' }));
-    a.download = 'vjencanje-filip-maja.ics';
+    const which = btn.getAttribute('data-calendar'), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics(which ? [which] : Object.keys(EVENTS))], { type: 'text/calendar' }));
+    a.download = 'vjencanje-' + (which || 'filip-maja') + '.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }));
