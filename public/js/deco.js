@@ -1,5 +1,5 @@
 /* WeddingDeco: small Monet-style paintings for the static parts of the page, drawn in dabs on <canvas data-deco="...">.
-   Kinds: "lilies" (a cluster of water lilies), "pond" (a strip of pond with lilies), "willow" (a fringe of willow from the top).
+   Kinds: "pond" (a strip of pond with lilies), "willow" (a fringe of willow from the top).
    data-fade on a pond: "top" (default), "bottom", "both" or "none" says which edges melt into the page.
      WeddingDeco.paint(root) paints every such canvas inside root. */
 (function () {
@@ -28,10 +28,6 @@
         for (let i = 0; i < n; i++) { const y = R(0, H); water(g, R(-20, W + 20), y, 1.1 + y / H); }
         const rows = Math.max(2, Math.round(H / 55)); for (let r = 0; r < rows; r++) { const y = H * (0.3 + 0.62 * (r / (rows - 1))), k = 0.9 + 1.5 * (r / (rows - 1)), m = Math.round(R(5, 9)); let x = R(-30, 60); for (let i = 0; i < m; i++) { lily(g, x, y + R(-10, 10) * k, k); x += R(40, 120) * k; } }
         if (edge !== 'none') { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, edge === 'bottom' ? 'rgba(0,0,0,1)' : 'rgba(0,0,0,0)'); gr.addColorStop(0.45, 'rgba(0,0,0,1)'); gr.addColorStop(0.6, 'rgba(0,0,0,1)'); gr.addColorStop(1, edge === 'top' ? 'rgba(0,0,0,1)' : 'rgba(0,0,0,0)'); fade(g, W, H, gr); }
-      } else if (kind === 'lilies') {
-        for (let i = 0; i < 90; i++) water(g, W / 2 + R(-0.42, 0.42) * W, H * 0.58 + R(-0.3, 0.3) * H, 1.2);
-        [[-0.2, 0.06, 1.5], [0.2, 0.0, 1.7], [0, 0.16, 2.1], [-0.07, -0.1, 1.3], [0.1, -0.14, 1.2]].forEach((p) => lily(g, W / 2 + p[0] * W, H * 0.58 + p[1] * H, p[2] * (H / 180)));
-        const gr = g.createRadialGradient(W / 2, H * 0.56, H * 0.12, W / 2, H * 0.56, W * 0.5); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.55, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); fade(g, W, H, gr);
       } else {
         for (let i = 0; i < 64; i++) {
           const x0 = R(-10, W + 10), len = R(0.3, 1) * H * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7))), bend = R(-26, 26), hue = R(72, 112);

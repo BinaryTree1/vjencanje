@@ -1,6 +1,6 @@
 /* The scroll story at the top of the page: Maja and Filip dance in a water garden that is repainted every frame in
    dabs of colour. Scrolling winds the dance like a music box and moves the day from morning to lantern dusk and
-   back to dawn; at the end the painting lifts off and leaves a band of water lilies under the invitation.
+   back to dawn; at the end the painting lifts off and leaves the invitation on plain paper.
    Needs three.js (THREE), paint.js (WeddingPaint), figures.js (WeddingFigures), models.js and motion.js.
      WeddingStory.start(root)  root: the [data-story] section; returns false if the story cannot run here. */
 (function () {
@@ -98,7 +98,7 @@
     _postcards(painter, world, strokeScale) {
       const { renderer, camera, U } = painter, sm = window.WeddingPaint.sm;
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const cards = Array.prototype.map.call(document.querySelectorAll('canvas[data-paint]'), (cv) => ({ cv, shot: world.shots[cv.getAttribute('data-paint')], still: calm || cv.hasAttribute('data-still'), seen: false, since: -1, done: false }))
+      const cards = Array.prototype.map.call(document.querySelectorAll('canvas[data-paint]'), (cv) => ({ cv, shot: world.shots[cv.getAttribute('data-paint')], still: calm, seen: false, since: -1, done: false }))
         .filter((c) => c.shot);
       const io = new IntersectionObserver((es) => es.forEach((e) => { const c = cards.find((x) => x.cv === e.target); if (c) c.seen = e.isIntersecting; }), { rootMargin: '60px' });
       cards.forEach((c) => { io.observe(c.cv); const g = c.cv.getContext('2d'); g.clearRect(0, 0, c.cv.width, c.cv.height); });
@@ -322,14 +322,13 @@
         shots: {
           bridge: { c: 2, p: V(0.6, 1.5, -4.4), l: V(0, 1.25, -10.5), f: 26 },
           lanterns: { c: 4, p: V(-0.8, 1.4, -4.4), l: V(0, 2.0, -10.5), f: 36 },
-          lilies: { c: 0, p: V(0.2, 2.3, -5.4), l: V(0, 0, -7.4), f: 30 },
           raft: { c: 0, p: V(0, 3.2, -5.0), l: V(0, 0, -7.7), f: 38 },
         },
         keys: [
           { c: 2, p: V(0, 3.9, 8.8), l: V(0, 1.6, -4), f: 52 },
           { c: 3, p: V(3.6, 2.6, 7.6), l: V(-0.9, 1.6, -4), f: 48 },
           { c: 4, p: V(0, 3.2, 9.4), l: V(0, 1.8, -4), f: 54 },
-          // the ending: out over the water, looking down on the lilies that stay on the invitation card
+          // the ending: out over the water, looking down on the lilies as the painting lifts off
           { c: 4.35, p: V(0, 6.2, 3.5), l: V(0, 0.6, -5), f: 52 },
           { c: 4.72, p: V(0, 3.2, -5.2), l: V(0, -0.2, -11.5), f: 50 },
           { c: 6, p: V(0, 3.2, -5.4), l: V(0, -0.2, -11.7), f: 50 },

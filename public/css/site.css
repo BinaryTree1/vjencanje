@@ -57,7 +57,6 @@ a { color: var(--ink); }
 .dots { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
 .dots span { width: 7px; height: 7px; border-radius: 50%; background: #F6E7A8; opacity: .38; transition: opacity .3s, transform .3s; }
 .invite { position: absolute; inset: 0; opacity: 0; visibility: hidden; padding: 40px 28px 24vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; pointer-events: none; }
-.invite canvas[data-deco] { width: 230px; height: 96px; }
 .invite .names { font-size: clamp(29px, 9vw, 37px); }
 .invite .rule { width: 56px; height: 1px; background: #4F7340; }
 .invite .when { font-size: 19px; font-weight: 400; line-height: 1.4; }
@@ -66,7 +65,6 @@ a { color: var(--ink); }
 
 /* without the story (no WebGL) the invitation is shown as plain text instead */
 .plain-head { display: none; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding-bottom: 12px; }
-.plain-head canvas[data-deco] { width: 100%; height: 170px; }
 .plain-head .names { font-size: 35px; }
 .plain-head .when { font-size: 19px; }
 .no-story .story { display: none; }
@@ -204,7 +202,6 @@ textarea.in { padding: 12px 16px; resize: none; }
   .dots { bottom: 32px; gap: 12px; }
   .dots span { width: 9px; height: 9px; }
   .invite { padding-bottom: 27vh; }
-  .invite canvas[data-deco] { width: 300px; height: 124px; }
   .invite .names { font-size: 51px; }
   .invite .when { font-size: 23px; }
 
