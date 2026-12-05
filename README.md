@@ -43,8 +43,9 @@ SELECT contact_name, accommodation_people FROM rsvp_current WHERE wants_accommod
 
 ## Where things are
 
-- `public/index.html`: all the text of the page. Everything still to be filled in is in square brackets: `[vrijeme]`,
-  `[datum]`, `[telefon]`, and the dress code and gifts notes.
+- `public/index.html`: all the text of the page. Everything still to be filled in is in square brackets: `[datum]`,
+  `[telefon]`, and the dress code and gifts notes. The Corberon times (18:00, 19:30, 22:00) are a proposal to confirm with
+  the venue.
 - `public/css/site.css`: the look of the page below the story and of the captions.
 - `public/js/story.js`: the painted story (world, camera path, light of the day, the music-box dance).
 - `public/js/paint.js`: turns the 3D scene into brush dabs. `figures.js`, `models.js`, `motion.js`: the couple and the dance
