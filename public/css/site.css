@@ -112,6 +112,7 @@ svg { overflow: visible; }
 .timeline li::after { content: ''; position: absolute; left: 10.5px; top: 27px; bottom: -4px; border-left: 1.6px dashed rgba(63, 97, 48, .7); filter: url(#sketch); }
 .timeline li:last-child::after { display: none; }
 .timeline .time { font-weight: 400; font-size: 17px; line-height: 1.5; color: var(--green); }
+.timeline .inf { width: 1.7em; height: .8em; vertical-align: -.06em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; } /* the party has no end time: a pen-drawn loop, since the hand font has no ∞ */
 .timeline .what { font-weight: 400; }
 
 .info { display: flex; flex-direction: column; gap: 12px; }
