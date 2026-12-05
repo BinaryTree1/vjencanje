@@ -41,6 +41,14 @@ SELECT full_name, meal FROM rsvp_guest_list ORDER BY full_name;
 SELECT contact_name, accommodation_people FROM rsvp_current WHERE wants_accommodation = 1;
 ```
 
+## Letters for later
+
+Guests can write the couple a message in the "Poruka za kasnije" box. Messages are not emailed when written: they wait,
+unread, in MySQL (table `letters`) or, without MySQL, in `data/poruke.jsonl`. From Monday 26 April 2027 at 09:00 the
+server emails one waiting message, picked at random, once a week, until none are left (`lib/letters.mjs`,
+`LETTERS_FROM`). This needs the email settings and a server that keeps running; it checks every hour. The private list
+shows only how many are waiting and how many were sent, never the text.
+
 ## Where things are
 
 - `public/index.html`: all the text of the page. Everything still to be filled in is in square brackets: `[datum]`,

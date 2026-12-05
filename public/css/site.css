@@ -127,6 +127,8 @@ svg { overflow: visible; }
 .rsvp { padding-top: 10px; scroll-margin-top: 16px; }
 .stick { display: flex; flex-direction: column; gap: 16px; }
 .rsvp .intro { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.letter { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px; }
+.letter .intro { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .bars { display: flex; gap: 6px; width: 200px; margin-top: 6px; }
 .bars span { flex: 1; height: 7px; border-radius: 4px; background: rgba(63, 97, 48, .22); transition: background-color .3s; }
 .bars span[data-on] { background: var(--green); }
@@ -235,8 +237,8 @@ textarea.in { padding: 12px 16px; resize: none; }
   .tip h3 { font-size: 20px; }
   .tip .mut { font-size: 15px; }
 
-  .page > .rsvp { width: min(620px, calc(100% - 112px)); }
-  .rsvp .h { font-size: 29px; }
+  .page > .rsvp, .page > .letter { width: min(620px, calc(100% - 112px)); }
+  .rsvp .h, .letter .h { font-size: 29px; }
   .pad { padding: 30px 30px; }
   .foot { margin-top: 110px; }
   .foot .small-names { font-size: 32px; }

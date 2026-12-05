@@ -243,6 +243,27 @@
    </div>
   </section>
 
+  <section class="letter" id="poruka">
+    <div class="intro">
+      <p class="lbl">Poruka za kasnije</p>
+      <h2 class="h">Napišite nam nešto</h2>
+      <p class="mut">Nakon vjenčanja svaki tjedan nasumce otvaramo jednu poruku. Pišite kad god i koliko god puta želite.</p>
+    </div>
+    <form class="card pad stack" data-letter data-rise novalidate>
+      <label class="trap" aria-hidden="true">Web stranica<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="field">Vaše ime<input class="in" type="text" name="author" maxlength="80" autocomplete="name"></label>
+      <label class="field">Poruka<textarea class="in" name="body" rows="5" maxlength="2000" placeholder="Savjet, uspomena, želja…"></textarea></label>
+      <p class="error" data-letter-error role="alert" hidden></p>
+      <button class="btn" type="submit" data-letter-send>Pošalji poruku</button>
+    </form>
+    <div class="card pad thanks" data-letter-thanks hidden tabindex="-1">
+      <span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <p class="q">Hvala!</p>
+      <p class="mut">Poruka čeka svoj tjedan. Nećemo je pročitati prije toga.</p>
+      <div class="actions center"><button class="btn2" type="button" data-letter-again>Napiši još jednu</button></div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -257,5 +278,6 @@
 <script src="js/deco.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/rsvp.js" defer></script>
+<script src="js/letter.js" defer></script>
 </body>
 </html>

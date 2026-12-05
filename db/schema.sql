@@ -62,3 +62,13 @@ SELECT
   COALESCE(SUM(IF(night_saturday_to_sunday = 1, accommodation_people, 0)), 0) AS beds_saturday_night
 FROM rsvp_responses
 WHERE superseded = 0;
+
+
+CREATE TABLE IF NOT EXISTS letters (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  received_at DATETIME NOT NULL COMMENT 'When the guest wrote it (UTC)',
+  author VARCHAR(80) NOT NULL COMMENT 'Who wrote it, as they gave their name',
+  body VARCHAR(2000) NOT NULL COMMENT 'The message to the couple',
+  sent_at DATETIME NULL COMMENT 'When it was emailed to the couple as the letter of the week (UTC); NULL = still waiting',
+  KEY by_sent (sent_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Letters for later: after the wedding one waiting letter, picked at random, is emailed each week.';
