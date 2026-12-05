@@ -1,6 +1,6 @@
 /* Page start-up: the painted story, the small paintings, the countdown and the calendar file. */
 (function () {
-  const WEDDING_DAY = new Date(2027, 3, 24); // 24 April 2027, local time; the ceremony time is not fixed yet
+  const WEDDING_DAY = new Date(2027, 3, 24, 16, 0); // the ceremony: 24 April 2027 at 16:00, local time
 
   // The painted story is the heavy part of the page, so it is fetched only after the text is on screen, and not at all
   // where it cannot run (no WebGL) or where the visitor has asked the browser to save data. Then the invitation is
@@ -34,10 +34,10 @@
   tick();
   setInterval(tick, 1000);
 
-  // "Add to calendar": an all-day entry, because the times are still open.
+  // "Add to calendar": the church ceremony, 16:00 to 17:00 in floating local time; the description points on to the party.
   const ICS = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Maja i Filip//Vjencanje//HR', 'BEGIN:VEVENT', 'UID:vjencanje-filip-maja-2027',
-    'DTSTAMP:20270101T000000Z', 'DTSTART;VALUE=DATE:20270424', 'DTEND;VALUE=DATE:20270425', 'SUMMARY:Vjenčanje Maje i Filipa',
-    'LOCATION:Wedding Resort Corberon\\, Zaprešić', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    'DTSTAMP:20270101T000000Z', 'DTSTART:20270424T160000', 'DTEND:20270424T170000', 'SUMMARY:Vjenčanje Maje i Filipa',
+    'LOCATION:Crkva sv. Blaža\\, Prilaz Gjure Deželića 64\\, Zagreb', 'DESCRIPTION:Nakon vjenčanja slavlje na Wedding Resortu Corberon\\, Mačkovec\\, Brdovec.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   document.querySelectorAll('[data-calendar]').forEach((btn) => btn.addEventListener('click', () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ICS], { type: 'text/calendar' }));
