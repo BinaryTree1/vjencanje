@@ -195,7 +195,7 @@
 
       <fieldset data-step="4" hidden>
         <legend><span class="n">4</span><span><span class="mut small" data-stepof></span><span class="q">Još nešto?</span></span></legend>
-        <div class="stay" data-stay-box>
+        <div class="extra" data-stay-box>
           <label class="opt big"><input type="checkbox" name="stay"><span><span class="strong">Dodaj smještaj</span><span class="mut small">Za noć sa subote na nedjelju, javit ćemo vam prijedlog</span></span></label>
           <div class="stack" data-stay-more hidden>
             <div class="between">
@@ -204,7 +204,22 @@
             </div>
           </div>
         </div>
-        <label class="field" data-contact>Telefon ili email<span class="mut small">Javit ćemo vam se samo oko smještaja i da vam pošaljemo fotografije nakon vjenčanja.</span><input class="in" type="text" name="contact" maxlength="120"></label>
+        <div class="extra" data-ride-box>
+          <label class="opt big"><input type="checkbox" name="ride"><span><span class="strong">Trebam prijevoz</span><span class="mut small">Od crkve do Corberona i natrag u grad, organiziramo mi</span></span></label>
+          <div class="stack" data-ride-more hidden>
+            <div class="between">
+              <span class="strong small">Prijevoz za</span>
+              <span class="stepper"><button class="btn2 round" type="button" data-ride-less aria-label="Jedna osoba manje">−</button><output class="num" data-ride-people aria-live="polite">2</output><button class="btn2 round" type="button" data-ride-more-btn aria-label="Jedna osoba više">+</button></span>
+            </div>
+            <div class="field">Koje vožnje?
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="leg" value="do-corberona" checked>Od crkve do Corberona</label>
+                <label class="chip"><input type="checkbox" name="leg" value="u-grad" checked>Natrag u grad</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <label class="field" data-contact>Telefon ili email<span class="mut small">Javit ćemo vam se samo oko smještaja i prijevoza, i da vam pošaljemo fotografije nakon vjenčanja.</span><input class="in" type="text" name="contact" maxlength="120"></label>
         <label class="field" data-song>Pjesma koja vas diže na ples<input class="in" type="text" name="song" maxlength="120"></label>
         <label class="field">Poruka mladencima<textarea class="in" name="note" rows="3" maxlength="600"></textarea></label>
       </fieldset>

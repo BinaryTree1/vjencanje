@@ -1,4 +1,4 @@
-/* The RSVP: four short steps (coming or not, who and which of them are children, food, accommodation and a note), sent to /api/rsvp.
+/* The RSVP: four short steps (coming or not, who and which of them are children, food, then accommodation, transport and a note), sent to /api/rsvp.
    A guest who cannot come only gives a name and, if they like, a note. */
 (function () {
   const form = document.querySelector('[data-rsvp]');
@@ -9,7 +9,7 @@
   const MEALS = [['sve', 'Jedem sve'], ['vegetarijanski', 'Vegetarijanski'], ['veganski', 'Veganski'], ['bez-glutena', 'Bez glutena']];
   const MAX_GUESTS = 8, SAVED = 'vjencanje-odgovor';
   const kid = () => ({ on: false, age: '', seat: 'svoje' }); // guest 2 and up may be a child: age, and own seat or on a lap
-  const state = { step: 1, count: 2, names: ['', ''], kids: [kid(), kid()], meals: ['sve', 'sve'], stayPeople: 2, sending: false };
+  const state = { step: 1, count: 2, names: ['', ''], kids: [kid(), kid()], meals: ['sve', 'sve'], stayPeople: 2, ridePeople: 2, sending: false };
 
   const coming = () => { const r = form.querySelector('input[name="attending"]:checked'); return r ? r.value === 'da' : null; };
   const steps = () => (coming() === false ? [1, 2, 4] : [1, 2, 3, 4]); // no food question for those who cannot come
@@ -54,11 +54,14 @@
     $('[data-who-title]').textContent = away ? 'Tko nam javlja?' : 'Tko dolazi?';
     $('[data-count-row]').hidden = away;
     $('[data-stay-box]').hidden = away;
+    $('[data-ride-box]').hidden = away;
     $('[data-song]').hidden = away;
     $('[data-contact]').hidden = away;
     $('[data-guests]').textContent = String(state.count);
     $('[data-stay-people]').textContent = String(state.stayPeople);
     $('[data-stay-more]').hidden = !form.elements.stay.checked;
+    $('[data-ride-people]').textContent = String(state.ridePeople);
+    $('[data-ride-more]').hidden = !form.elements.ride.checked;
     back.hidden = at === 0;
     next.textContent = state.sending ? 'Šaljemo…' : at === list.length - 1 ? 'Pošalji potvrdu' : 'Dalje';
     next.disabled = state.sending;
@@ -78,6 +81,7 @@
       const ages = form.querySelectorAll('[data-guest]');
       for (let i = 1; i < ages.length; i++) if (state.kids[i].on && !(/^\d{1,2}$/.test(state.kids[i].age) && Number(state.kids[i].age) <= 17)) return fail('Upišite dob djeteta (gost ' + (i + 1) + '), od 0 do 17.', $('[data-age]', ages[i]));
     }
+    if (state.step === 4 && form.elements.ride.checked && coming() && !form.querySelector('input[name="leg"]:checked')) return fail('Odaberite barem jednu vožnju.', form.elements.leg[0]);
     if (state.step === 4 && form.elements.stay.checked && coming() && form.elements.contact.value.trim().length < 5) return fail('Za smještaj upišite telefon ili email, da vam javimo prijedlog.', form.elements.contact);
     return fail('') || true;
   }
@@ -98,6 +102,7 @@
       guests: state.names.slice(0, n).map((name, i) => ({ name: name.trim(), meal: here ? state.meals[i] : null, child: here && i > 0 && state.kids[i].on ? { age: Number(state.kids[i].age), seat: state.kids[i].seat } : null })),
       allergies: here ? form.elements.allergies.value.trim() : '',
       accommodation: here && form.elements.stay.checked ? { people: state.stayPeople } : null,
+      transport: here && form.elements.ride.checked ? { people: state.ridePeople, legs: Array.from(form.querySelectorAll('input[name="leg"]:checked'), (el) => el.value) } : null,
       contact: here ? form.elements.contact.value.trim() : '',
       song: here ? form.elements.song.value.trim() : '',
       note: form.elements.note.value.trim(),
@@ -107,9 +112,10 @@
   function done(a) {
     const first = a.guests[0].name.split(/\s+/)[0];
     $('[data-thanks-title]', section).textContent = 'Hvala, ' + first + '!';
+    const wish = [a.accommodation && 'smještajem', a.transport && 'prijevozom'].filter(Boolean).join(' i ');
     const n = a.guests.length, people = n === 1 ? 'jednog gosta' : n < 5 ? n + ' gosta' : n + ' gostiju';
     $('[data-thanks-text]', section).textContent = a.attending
-      ? 'Zabilježili smo ' + people + (a.accommodation ? ' i želju za smještajem' : '') + '. Vidimo se 24. travnja.'
+      ? 'Zabilježili smo ' + people + (wish ? ' i želju za ' + wish : '') + '. Vidimo se 24. travnja.'
       : 'Žao nam je što nećete moći doći. Hvala što ste javili.';
     form.hidden = true; section.querySelector('.intro').hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true });
   }
@@ -143,7 +149,7 @@
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'radio') { e.preventDefault(); next.click(); } });
   form.addEventListener('change', (e) => {
-    if (e.target.name === 'attending' || e.target.name === 'stay') { fail(''); show(); }
+    if (e.target.name === 'attending' || e.target.name === 'stay' || e.target.name === 'ride') { fail(''); show(); }
     if (e.target.matches('[data-child]')) { const more = e.target.closest('.kid').querySelector('.kid-more'); more.hidden = !e.target.checked; if (e.target.checked) $('[data-age]', more).focus(); }
   });
   const resize = (by) => {
@@ -151,13 +157,17 @@
     state.count = Math.max(1, Math.min(MAX_GUESTS, state.count + by));
     while (state.names.length < state.count) { state.names.push(''); state.kids.push(kid()); state.meals.push('sve'); }
     state.stayPeople = Math.min(state.stayPeople, state.count) || 1;
-    if (by > 0 && state.stayPeople === state.count - 1) state.stayPeople = state.count; // by default accommodation is for everyone
+    if (by > 0 && state.stayPeople === state.count - 1) state.stayPeople = state.count; // by default accommodation and transport are for everyone
+    state.ridePeople = Math.min(state.ridePeople, state.count) || 1;
+    if (by > 0 && state.ridePeople === state.count - 1) state.ridePeople = state.count;
     drawNames(); show();
   };
   $('[data-less]').addEventListener('click', () => resize(-1));
   $('[data-more]').addEventListener('click', () => resize(1));
   $('[data-stay-less]').addEventListener('click', () => { state.stayPeople = Math.max(1, state.stayPeople - 1); show(); });
   $('[data-stay-more-btn]').addEventListener('click', () => { state.stayPeople = Math.min(state.count, state.stayPeople + 1); show(); });
+  $('[data-ride-less]').addEventListener('click', () => { state.ridePeople = Math.max(1, state.ridePeople - 1); show(); });
+  $('[data-ride-more-btn]').addEventListener('click', () => { state.ridePeople = Math.min(state.count, state.ridePeople + 1); show(); });
   $('[data-again]', section).addEventListener('click', () => {
     try { localStorage.removeItem(SAVED); } catch (e) { /* nothing stored */ }
     thanks.hidden = true; form.hidden = false; section.querySelector('.intro').hidden = false; go(1);
