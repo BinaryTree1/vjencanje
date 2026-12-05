@@ -232,7 +232,7 @@ textarea.in { padding: 12px 16px; resize: none; }
   .timeline .mut { font-size: 15px; }
 
   .info { gap: 26px; }
-  .info .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .info .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .tip { padding: 24px 22px; gap: 8px; }
   .tip h3 { font-size: 20px; }
   .tip .mut { font-size: 15px; }

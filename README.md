@@ -51,8 +51,8 @@ shows only how many are waiting and how many were sent, never the text.
 
 ## Where things are
 
-- `public/index.html`: all the text of the page. Everything still to be filled in is in square brackets: `[datum]`,
-  `[telefon]`, and the dress code and gifts notes. The Corberon times (18:00, 19:30, 22:00) are a proposal to confirm with
+- `public/index.html`: all the text of the page. Everything still to be filled in is in square brackets: `[datum]`
+  and `[telefon]`. The Corberon times (18:00, 19:30, 22:00) are a proposal to confirm with
   the venue.
 - `public/css/site.css`: the look of the page below the story and of the captions.
 - `public/js/story.js`: the painted story (world, camera path, light of the day, the music-box dance).
