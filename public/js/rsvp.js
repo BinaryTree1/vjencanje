@@ -78,7 +78,6 @@
       const ages = form.querySelectorAll('[data-guest]');
       for (let i = 1; i < ages.length; i++) if (state.kids[i].on && !(/^\d{1,2}$/.test(state.kids[i].age) && Number(state.kids[i].age) <= 17)) return fail('Upišite dob djeteta (gost ' + (i + 1) + '), od 0 do 17.', $('[data-age]', ages[i]));
     }
-    if (state.step === 4 && form.elements.stay.checked && coming() && !form.querySelector('input[name="night"]:checked')) return fail('Odaberite barem jednu noć za smještaj.', form.elements.night[0]);
     if (state.step === 4 && form.elements.stay.checked && coming() && form.elements.contact.value.trim().length < 5) return fail('Za smještaj upišite telefon ili email, da vam javimo prijedlog.', form.elements.contact);
     return fail('') || true;
   }
@@ -98,7 +97,7 @@
       attending: here,
       guests: state.names.slice(0, n).map((name, i) => ({ name: name.trim(), meal: here ? state.meals[i] : null, child: here && i > 0 && state.kids[i].on ? { age: Number(state.kids[i].age), seat: state.kids[i].seat } : null })),
       allergies: here ? form.elements.allergies.value.trim() : '',
-      accommodation: here && form.elements.stay.checked ? { people: state.stayPeople, nights: Array.from(form.querySelectorAll('input[name="night"]:checked'), (el) => el.value) } : null,
+      accommodation: here && form.elements.stay.checked ? { people: state.stayPeople } : null,
       contact: here ? form.elements.contact.value.trim() : '',
       song: here ? form.elements.song.value.trim() : '',
       note: form.elements.note.value.trim(),

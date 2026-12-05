@@ -16,10 +16,10 @@ test('an answer is stored and emailed, a bad one is refused, and the private lis
   const base = 'http://127.0.0.1:' + server.address().port;
   const post = (body) => fetch(base + '/api/rsvp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
-    const good = { attending: true, guests: [{ name: 'Ana Horvat', meal: 'sve' }, { name: 'Marko Horvat', meal: 'vegetarijanski' }, { name: 'Luka Horvat', meal: 'sve', child: { age: 4, seat: 'krilo' } }], allergies: 'orasi', accommodation: { people: 2, nights: ['sub-ned'] }, contact: '091 123 4567', song: '', note: '<b>Sretno</b>', website: '' };
+    const good = { attending: true, guests: [{ name: 'Ana Horvat', meal: 'sve' }, { name: 'Marko Horvat', meal: 'vegetarijanski' }, { name: 'Luka Horvat', meal: 'sve', child: { age: 4, seat: 'krilo' } }], allergies: 'orasi', accommodation: { people: 2 }, contact: '091 123 4567', song: '', note: '<b>Sretno</b>', website: '' };
     assert.equal((await post(good)).status, 200);
     assert.equal((await post({ attending: true, guests: [{ name: 'A', meal: 'sve' }] })).status, 400, 'a one-letter name is refused');
-    assert.equal((await post({ ...good, accommodation: { people: 5, nights: ['sub-ned'] } })).status, 400, 'more beds than guests is refused');
+    assert.equal((await post({ ...good, accommodation: { people: 5 } })).status, 400, 'more beds than guests is refused');
     assert.equal((await post({ ...good, contact: '' })).status, 400, 'accommodation without a phone or email is refused');
     assert.equal((await post({ ...good, guests: [good.guests[0], { name: 'Luka Horvat', meal: 'sve', child: { age: 30, seat: 'svoje' } }] })).status, 400, 'a child of 30 is refused');
     assert.equal((await post({ ...good, guests: [{ name: 'Robot', meal: 'sve' }], website: 'http://spam' })).status, 200, 'a form-filler gets a quiet yes');
@@ -27,7 +27,7 @@ test('an answer is stored and emailed, a bad one is refused, and the private lis
     const saved = fs.readFileSync(dataFile, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
     assert.equal(saved.length, 1, 'only the real answer is kept');
     assert.deepEqual(saved[0].guests.map((g) => [g.name, g.child]), [['Ana Horvat', null], ['Marko Horvat', null], ['Luka Horvat', { age: 4, seat: 'krilo' }]]);
-    assert.deepEqual(saved[0].accommodation, { people: 2, nights: ['sub-ned'] });
+    assert.deepEqual(saved[0].accommodation, { people: 2 });
     assert.equal(mailed.length, 1, 'one email per real answer');
     assert.equal(mailed[0].subject, 'Potvrda dolaska: Ana Horvat (3), dolazi');
     assert.match(mailed[0].text, /3\. Luka Horvat \(sve\), dijete 4 g\., u krilu/);
