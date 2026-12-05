@@ -1,4 +1,4 @@
-/* The scroll story at the top of the page: Filip and Maja dance in a water garden that is repainted every frame in
+/* The scroll story at the top of the page: Maja and Filip dance in a water garden that is repainted every frame in
    dabs of colour. Scrolling winds the dance like a music box and moves the day from morning to lantern dusk and
    back to dawn; at the end the painting lifts off and leaves a band of water lilies under the invitation.
    Needs three.js (THREE), paint.js (WeddingPaint), figures.js (WeddingFigures), models.js and motion.js.

@@ -1,4 +1,4 @@
--- RSVP answers for the wedding of Filip and Maja (24 April 2027).
+-- RSVP answers for the wedding of Maja and Filip (24 April 2027).
 -- The server creates these on start; the file can also be run by hand. Written to be easy to query, by a person or by an AI:
 -- two tables hold the answers, three views give the current picture.
 

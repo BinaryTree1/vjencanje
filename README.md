@@ -1,4 +1,4 @@
-# Filip & Maja · 24. 4. 2027.
+# Maja & Filip · 24. 4. 2027.
 
 The wedding invitation site. One page: a painted scroll story at the top (the two of you dancing in a Monet-style water
 garden), then the details and a four-step RSVP.

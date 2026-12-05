@@ -35,8 +35,8 @@
   setInterval(tick, 1000);
 
   // "Add to calendar": an all-day entry, because the times are still open.
-  const ICS = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Filip i Maja//Vjencanje//HR', 'BEGIN:VEVENT', 'UID:vjencanje-filip-maja-2027',
-    'DTSTAMP:20270101T000000Z', 'DTSTART;VALUE=DATE:20270424', 'DTEND;VALUE=DATE:20270425', 'SUMMARY:Vjenčanje Filipa i Maje',
+  const ICS = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Maja i Filip//Vjencanje//HR', 'BEGIN:VEVENT', 'UID:vjencanje-filip-maja-2027',
+    'DTSTAMP:20270101T000000Z', 'DTSTART;VALUE=DATE:20270424', 'DTEND;VALUE=DATE:20270425', 'SUMMARY:Vjenčanje Maje i Filipa',
     'LOCATION:Wedding Resort Corberon\\, Zaprešić', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   document.querySelectorAll('[data-calendar]').forEach((btn) => btn.addEventListener('click', () => {
     const a = document.createElement('a');
