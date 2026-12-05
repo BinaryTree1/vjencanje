@@ -31,8 +31,8 @@ failure is logged. The guest only sees an error if none of them worked.
 - `rsvp_responses`: one row per form sent. `rsvp_guests`: one row per person named in it.
 - A guest who answers again under the same name gets a new row; the older one is marked `superseded = 1`.
 - Three views give the current picture, and are the easiest thing to query:
-  - `rsvp_totals`: one row with all the totals (guests coming, meals by kind, beds per night).
-  - `rsvp_guest_list`: every person who is coming, with their meal and who answered for them.
+  - `rsvp_totals`: one row with all the totals (guests coming, meals by kind, children and how many sit on a lap, beds per night).
+  - `rsvp_guest_list`: every person who is coming, with their meal, their age and seat if a child, and who answered for them.
   - `rsvp_current`: the answers that count (latest per person), including those who cannot come.
 
 ```sql
@@ -43,8 +43,8 @@ SELECT contact_name, accommodation_people FROM rsvp_current WHERE wants_accommod
 
 ## Where things are
 
-- `public/index.html`: all the text of the page. Everything still to be filled in is in square brackets: `[adresa]`,
-  `[vrijeme]`, `[datum]`, `[telefon]`, the four "good to know" texts.
+- `public/index.html`: all the text of the page. Everything still to be filled in is in square brackets: `[vrijeme]`,
+  `[datum]`, `[telefon]`, and the dress code and gifts notes.
 - `public/css/site.css`: the look of the page below the story and of the captions.
 - `public/js/story.js`: the painted story (world, camera path, light of the day, the music-box dance).
 - `public/js/paint.js`: turns the 3D scene into brush dabs. `figures.js`, `models.js`, `motion.js`: the couple and the dance

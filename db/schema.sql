@@ -26,6 +26,8 @@ CREATE TABLE IF NOT EXISTS rsvp_guests (
   position TINYINT UNSIGNED NOT NULL COMMENT '1 = the person who answered, 2 and up = their company',
   full_name VARCHAR(80) NOT NULL,
   meal ENUM('sve', 'vegetarijanski', 'veganski', 'bez-glutena') NULL COMMENT 'sve = eats everything; NULL when not coming',
+  child_age TINYINT UNSIGNED NULL COMMENT 'Age in years when this guest is a child (0 to 17); NULL for adults',
+  child_seat ENUM('svoje', 'krilo') NULL COMMENT 'For a child: svoje = needs their own seat at the table, krilo = sits on a lap',
   KEY by_response (response_id),
   CONSTRAINT guest_of_response FOREIGN KEY (response_id) REFERENCES rsvp_responses (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='One row per person named in an RSVP answer.';
@@ -37,7 +39,7 @@ FROM rsvp_responses
 WHERE superseded = 0;
 
 CREATE OR REPLACE VIEW rsvp_guest_list AS
-SELECT g.full_name, g.meal, r.contact_name AS answered_by, r.allergies AS party_allergies, r.wants_accommodation, r.received_at
+SELECT g.full_name, g.meal, g.child_age, g.child_seat, r.contact_name AS answered_by, r.allergies AS party_allergies, r.wants_accommodation, r.received_at
 FROM rsvp_guests g
 JOIN rsvp_responses r ON r.id = g.response_id
 WHERE r.superseded = 0 AND r.attending = 1;
@@ -52,6 +54,8 @@ SELECT
   (SELECT COUNT(*) FROM rsvp_guest_list WHERE meal = 'vegetarijanski') AS meals_vegetarian,
   (SELECT COUNT(*) FROM rsvp_guest_list WHERE meal = 'veganski') AS meals_vegan,
   (SELECT COUNT(*) FROM rsvp_guest_list WHERE meal = 'bez-glutena') AS meals_gluten_free,
+  (SELECT COUNT(*) FROM rsvp_guest_list WHERE child_age IS NOT NULL) AS children,
+  (SELECT COUNT(*) FROM rsvp_guest_list WHERE child_seat = 'krilo') AS children_on_lap,
   COALESCE(SUM(IF(wants_accommodation = 1, accommodation_people, 0)), 0) AS accommodation_people,
   COALESCE(SUM(IF(night_friday_to_saturday = 1, accommodation_people, 0)), 0) AS beds_friday_night,
   COALESCE(SUM(IF(night_saturday_to_sunday = 1, accommodation_people, 0)), 0) AS beds_saturday_night

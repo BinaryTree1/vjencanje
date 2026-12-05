@@ -1,4 +1,4 @@
-/* The RSVP: four short steps (coming or not, who, food, accommodation and a note), sent to /api/rsvp.
+/* The RSVP: four short steps (coming or not, who and which of them are children, food, accommodation and a note), sent to /api/rsvp.
    A guest who cannot come only gives a name and, if they like, a note. */
 (function () {
   const form = document.querySelector('[data-rsvp]');
@@ -8,20 +8,31 @@
   const errorEl = $('[data-error]'), back = $('[data-back]'), next = $('[data-next]');
   const MEALS = [['sve', 'Jedem sve'], ['vegetarijanski', 'Vegetarijanski'], ['veganski', 'Veganski'], ['bez-glutena', 'Bez glutena']];
   const MAX_GUESTS = 8, SAVED = 'vjencanje-odgovor';
-  const state = { step: 1, count: 2, names: ['', ''], meals: ['sve', 'sve'], stayPeople: 2, sending: false };
+  const kid = () => ({ on: false, age: '', seat: 'svoje' }); // guest 2 and up may be a child: age, and own seat or on a lap
+  const state = { step: 1, count: 2, names: ['', ''], kids: [kid(), kid()], meals: ['sve', 'sve'], stayPeople: 2, sending: false };
 
   const coming = () => { const r = form.querySelector('input[name="attending"]:checked'); return r ? r.value === 'da' : null; };
   const steps = () => (coming() === false ? [1, 2, 4] : [1, 2, 3, 4]); // no food question for those who cannot come
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  function keepNames() { form.querySelectorAll('[data-name]').forEach((el, i) => { state.names[i] = el.value; }); }
+  function keepNames() {
+    form.querySelectorAll('[data-guest]').forEach((el, i) => {
+      state.names[i] = $('[data-name]', el).value;
+      const box = $('[data-child]', el);
+      if (box) state.kids[i] = { on: box.checked, age: $('[data-age]', el).value.trim(), seat: $('input[type="radio"]:checked', el).value };
+    });
+  }
   function keepMeals() { state.meals = state.meals.map((m, i) => { const r = form.querySelector('input[name="meal-' + i + '"]:checked'); return r ? r.value : m; }); }
 
   function drawNames() {
     const n = coming() === false ? 1 : state.count;
+    const seat = (i, v, label) => '<label class="chip"><input type="radio" name="seat-' + i + '" value="' + v + '"' + (state.kids[i].seat === v ? ' checked' : '') + '>' + label + '</label>';
     $('[data-names]').innerHTML = Array.from({ length: n }, (_, i) =>
-      '<label class="field">' + (i === 0 ? 'Ime i prezime' : 'Ime i prezime, gost ' + (i + 1)) +
-      '<input class="in" type="text" data-name maxlength="80" autocomplete="' + (i === 0 ? 'name' : 'off') + '" value="' + esc(state.names[i] || '') + '"></label>').join('');
+      '<div class="guest" data-guest><label class="field">' + (i === 0 ? 'Ime i prezime' : 'Ime i prezime, gost ' + (i + 1)) +
+      '<input class="in" type="text" data-name maxlength="80" autocomplete="' + (i === 0 ? 'name' : 'off') + '" value="' + esc(state.names[i] || '') + '"></label>' +
+      (n > 1 && i > 0 ? '<div class="kid"><label class="chip"><input type="checkbox" data-child' + (state.kids[i].on ? ' checked' : '') + '>Dijete</label>' +
+        '<span class="kid-more"' + (state.kids[i].on ? '' : ' hidden') + '><label class="age">Dob<input class="in" type="text" inputmode="numeric" maxlength="2" data-age value="' + esc(state.kids[i].age) + '"></label>' +
+        '<span class="seats">' + seat(i, 'svoje', 'Svoje mjesto') + seat(i, 'krilo', 'U krilu') + '</span></span></div>' : '') + '</div>').join('');
   }
   function drawMeals() {
     $('[data-meals]').innerHTML = Array.from({ length: state.count }, (_, i) =>
@@ -63,6 +74,8 @@
       keepNames();
       const inputs = form.querySelectorAll('[data-name]');
       for (let i = 0; i < inputs.length; i++) if (inputs[i].value.trim().length < 2) return fail(i === 0 ? 'Upišite ime i prezime.' : 'Upišite ime i prezime za gosta ' + (i + 1) + '.', inputs[i]);
+      const ages = form.querySelectorAll('[data-guest]');
+      for (let i = 1; i < ages.length; i++) if (state.kids[i].on && !(/^\d{1,2}$/.test(state.kids[i].age) && Number(state.kids[i].age) <= 17)) return fail('Upišite dob djeteta (gost ' + (i + 1) + '), od 0 do 17.', $('[data-age]', ages[i]));
     }
     if (state.step === 4 && form.elements.stay.checked && coming() && !form.querySelector('input[name="night"]:checked')) return fail('Odaberite barem jednu noć za smještaj.', form.elements.night[0]);
     return fail('') || true;
@@ -81,7 +94,7 @@
     const here = coming(), n = here ? state.count : 1;
     return {
       attending: here,
-      guests: state.names.slice(0, n).map((name, i) => ({ name: name.trim(), meal: here ? state.meals[i] : null })),
+      guests: state.names.slice(0, n).map((name, i) => ({ name: name.trim(), meal: here ? state.meals[i] : null, child: here && i > 0 && state.kids[i].on ? { age: Number(state.kids[i].age), seat: state.kids[i].seat } : null })),
       allergies: here ? form.elements.allergies.value.trim() : '',
       accommodation: here && form.elements.stay.checked ? { people: state.stayPeople, nights: Array.from(form.querySelectorAll('input[name="night"]:checked'), (el) => el.value) } : null,
       song: here ? form.elements.song.value.trim() : '',
@@ -127,11 +140,14 @@
   });
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'radio') { e.preventDefault(); next.click(); } });
-  form.addEventListener('change', (e) => { if (e.target.name === 'attending' || e.target.name === 'stay') { fail(''); show(); } });
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'attending' || e.target.name === 'stay') { fail(''); show(); }
+    if (e.target.matches('[data-child]')) { const more = e.target.closest('.kid').querySelector('.kid-more'); more.hidden = !e.target.checked; if (e.target.checked) $('[data-age]', more).focus(); }
+  });
   const resize = (by) => {
     keepNames();
     state.count = Math.max(1, Math.min(MAX_GUESTS, state.count + by));
-    while (state.names.length < state.count) { state.names.push(''); state.meals.push('sve'); }
+    while (state.names.length < state.count) { state.names.push(''); state.kids.push(kid()); state.meals.push('sve'); }
     state.stayPeople = Math.min(state.stayPeople, state.count) || 1;
     if (by > 0 && state.stayPeople === state.count - 1) state.stayPeople = state.count; // by default accommodation is for everyone
     drawNames(); show();

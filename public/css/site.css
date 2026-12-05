@@ -140,6 +140,11 @@ svg { overflow: visible; }
 .painted .steps .n { background: var(--dab-ink) center / contain no-repeat; border-radius: 0; }
 .q { font-weight: 400; font-size: 20px; line-height: 1.2; }
 .stack { display: flex; flex-direction: column; gap: 14px; }
+.guest { display: flex; flex-direction: column; gap: 8px; }
+.kid, .seats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kid-more { display: contents; } /* its parts flow with the Dijete chip; [hidden] still hides it */
+.age { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 400; }
+.age .in { width: 58px; min-height: 42px; padding: 0 8px; text-align: center; }
 .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 400; }
 .in { width: 100%; min-height: 50px; padding: 0 16px; border: var(--pen); border-radius: var(--wob-c); background: var(--paper); color: var(--ink); font: inherit; font-weight: 400; font-size: 16px; }
