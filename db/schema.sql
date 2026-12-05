@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS rsvp_responses (
   accommodation_people TINYINT UNSIGNED NULL COMMENT 'For how many people, when wants_accommodation = 1',
   night_friday_to_saturday TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Wants the night before the wedding (23 to 24 April 2027)',
   night_saturday_to_sunday TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Wants the wedding night (24 to 25 April 2027)',
+  phone_or_email VARCHAR(120) NOT NULL DEFAULT '' COMMENT 'How to reach this guest: about accommodation, and to send photos afterwards. Optional, required with accommodation',
   song VARCHAR(120) NOT NULL DEFAULT '' COMMENT 'Song request',
   note VARCHAR(600) NOT NULL DEFAULT '' COMMENT 'Message to the couple',
   superseded TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 = the same contact_name answered again later; count only rows with 0',
@@ -34,7 +35,7 @@ CREATE TABLE IF NOT EXISTS rsvp_guests (
 
 CREATE OR REPLACE VIEW rsvp_current AS
 SELECT id, received_at, contact_name, attending, guest_count, allergies, wants_accommodation, accommodation_people,
-       night_friday_to_saturday, night_saturday_to_sunday, song, note
+       night_friday_to_saturday, night_saturday_to_sunday, phone_or_email, song, note
 FROM rsvp_responses
 WHERE superseded = 0;
 

@@ -16,10 +16,11 @@ test('an answer is stored and emailed, a bad one is refused, and the private lis
   const base = 'http://127.0.0.1:' + server.address().port;
   const post = (body) => fetch(base + '/api/rsvp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
-    const good = { attending: true, guests: [{ name: 'Ana Horvat', meal: 'sve' }, { name: 'Marko Horvat', meal: 'vegetarijanski' }, { name: 'Luka Horvat', meal: 'sve', child: { age: 4, seat: 'krilo' } }], allergies: 'orasi', accommodation: { people: 2, nights: ['sub-ned'] }, song: '', note: '<b>Sretno</b>', website: '' };
+    const good = { attending: true, guests: [{ name: 'Ana Horvat', meal: 'sve' }, { name: 'Marko Horvat', meal: 'vegetarijanski' }, { name: 'Luka Horvat', meal: 'sve', child: { age: 4, seat: 'krilo' } }], allergies: 'orasi', accommodation: { people: 2, nights: ['sub-ned'] }, contact: '091 123 4567', song: '', note: '<b>Sretno</b>', website: '' };
     assert.equal((await post(good)).status, 200);
     assert.equal((await post({ attending: true, guests: [{ name: 'A', meal: 'sve' }] })).status, 400, 'a one-letter name is refused');
     assert.equal((await post({ ...good, accommodation: { people: 5, nights: ['sub-ned'] } })).status, 400, 'more beds than guests is refused');
+    assert.equal((await post({ ...good, contact: '' })).status, 400, 'accommodation without a phone or email is refused');
     assert.equal((await post({ ...good, guests: [good.guests[0], { name: 'Luka Horvat', meal: 'sve', child: { age: 30, seat: 'svoje' } }] })).status, 400, 'a child of 30 is refused');
     assert.equal((await post({ ...good, guests: [{ name: 'Robot', meal: 'sve' }], website: 'http://spam' })).status, 200, 'a form-filler gets a quiet yes');
 
@@ -32,6 +33,7 @@ test('an answer is stored and emailed, a bad one is refused, and the private lis
     assert.match(mailed[0].text, /3\. Luka Horvat \(sve\), dijete 4 g\., u krilu/);
     assert.match(mailed[0].text, /2\. Marko Horvat \(vegetarijanski\)/);
     assert.match(mailed[0].text, /Smještaj: za 2 os\., subota na nedjelju/);
+    assert.match(mailed[0].text, /Kontakt: 091 123 4567/);
 
     assert.equal((await fetch(base + '/odgovori')).status, 404, 'the list is hidden without the key');
     const page = await (await fetch(base + '/odgovori?kljuc=tajna')).text();
