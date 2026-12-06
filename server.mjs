@@ -20,8 +20,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon' };
 const MEAL_NAMES = { sve: 'sve', vegetarijanski: 'vegetarijanski', veganski: 'veganski', 'bez-glutena': 'bez glutena' };
-const SEAT_NAMES = { svoje: 'svoje mjesto', krilo: 'u krilu' };
-const childText = (c) => (c ? `dijete ${c.age} g., ${SEAT_NAMES[c.seat]}` : '');
+const childText = (c) => (c ? `dijete ${c.age} g., ${c.menu ? 'dječji meni' : 'jede kao odrasli'}` : '');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // db: a store from lib/db.mjs or null; mail: a function that emails one answer, or null.
@@ -107,17 +106,18 @@ export function createServer({ dataFile = path.join(ROOT, 'data', 'odgovori.json
     const rows = await (db || file).all(), sum = summarize(rows), post = await letters.counts();
     if (asCsv) {
       const cell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-      const lines = [['vrijeme', 'dolazi', 'gost', 'prehrana', 'dijete', 'kontakt', 'alergije', 'smjestaj osoba', 'prijevoz osoba', 'prijevoz voznje', 'pjesma', 'poruka'].join(',')];
-      for (const r of rows) r.guests.forEach((g, i) => lines.push([r.at, r.attending ? 'da' : 'ne', g.name, g.meal ? MEAL_NAMES[g.meal] : '', childText(g.child), i ? '' : r.contact || '', i ? '' : r.allergies, i || !r.accommodation ? '' : r.accommodation.people, i || !r.transport ? '' : r.transport.people, i || !r.transport ? '' : r.transport.legs.map((l) => LEGS[l]).join(' i '), i ? '' : r.song, i ? '' : r.note].map(cell).join(',')));
+      const lines = [['vrijeme', 'dolazi', 'gost', 'prehrana', 'dijete', 'kontakt', 'alergije', 'smjestaj osoba', 'prijevoz osoba', 'prijevoz voznje', 'pjesma'].join(',')];
+      for (const r of rows) r.guests.forEach((g, i) => lines.push([r.at, r.attending ? 'da' : 'ne', g.name, g.meal ? MEAL_NAMES[g.meal] : '', childText(g.child), i ? '' : r.contact || '', i ? '' : r.allergies, i || !r.accommodation ? '' : r.accommodation.people, i || !r.transport ? '' : r.transport.people, i || !r.transport ? '' : r.transport.legs.map((l) => LEGS[l]).join(' i '), i ? '' : r.song].map(cell).join(',')));
       return send(res, 200, '﻿' + lines.join('\r\n'), { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="odgovori.csv"', 'Cache-Control': 'no-store' });
     }
-    const body = rows.slice().reverse().map((r) => `<tr><td>${esc(new Date(r.at).toLocaleString('hr-HR'))}</td><td>${r.attending ? 'dolazi' : 'ne dolazi'}</td><td>${r.guests.map((g) => esc(g.name) + (g.meal ? ' <small>(' + esc(MEAL_NAMES[g.meal]) + ')</small>' : '') + (g.child ? ' <small>' + esc(childText(g.child)) + '</small>' : '')).join('<br>')}</td><td>${esc(r.contact || '')}</td><td>${esc(r.allergies)}</td><td>${r.accommodation ? r.accommodation.people + ' os.' : ''}</td><td>${r.transport ? r.transport.people + ' os., ' + esc(r.transport.legs.map((l) => LEGS[l]).join(' i ')) : ''}</td><td>${esc(r.song)}</td><td>${esc(r.note)}</td></tr>`).join('');
+    // The guest's message is deliberately not shown (nor the CSV): it waits for after the wedding.
+    const body = rows.slice().reverse().map((r) => `<tr><td>${esc(new Date(r.at).toLocaleString('hr-HR'))}</td><td>${r.attending ? 'dolazi' : 'ne dolazi'}</td><td>${r.guests.map((g) => esc(g.name) + (g.meal ? ' <small>(' + esc(MEAL_NAMES[g.meal]) + ')</small>' : '') + (g.child ? ' <small>' + esc(childText(g.child)) + '</small>' : '')).join('<br>')}</td><td>${esc(r.contact || '')}</td><td>${esc(r.allergies)}</td><td>${r.accommodation ? r.accommodation.people + ' os.' : ''}</td><td>${r.transport ? r.transport.people + ' os., ' + esc(r.transport.legs.map((l) => LEGS[l]).join(' i ')) : ''}</td><td>${esc(r.song)}</td></tr>`).join('');
     send(res, 200, `<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Odgovori gostiju</title>
 <style>body{font:15px/1.45 system-ui,sans-serif;margin:24px;color:#22324A;background:#EEF0E6}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #c9cfd4;padding:8px 10px;text-align:left;vertical-align:top}th{background:#F6F7F0}small{color:#4C5A6C}.sum{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;padding:0;list-style:none}.sum b{font-size:22px}</style></head><body>
 <h1>Odgovori gostiju</h1>
-<ul class="sum"><li>Gostiju dolazi: <b>${sum.guests}</b></li><li>Potvrda: <b>${sum.coming}</b></li><li>Ne dolazi: <b>${sum.notComing}</b></li>${MEALS.map((m) => `<li>Jede ${esc(MEAL_NAMES[m])}: <b>${sum.meals[m]}</b></li>`).join('')}<li>Djece: <b>${sum.children}</b></li><li>U krilu: <b>${sum.onLap}</b></li><li>Smještaj, osoba: <b>${sum.beds}</b></li><li>Prijevoz do Corberonea: <b>${sum.toVenue}</b></li><li>Prijevoz u grad: <b>${sum.toTown}</b></li><li>Poruka čeka: <b>${post.waiting}</b></li><li>Poruka poslano: <b>${post.sent}</b></li></ul>
+<ul class="sum"><li>Gostiju dolazi: <b>${sum.guests}</b></li><li>Potvrda: <b>${sum.coming}</b></li><li>Ne dolazi: <b>${sum.notComing}</b></li>${MEALS.map((m) => `<li>Jede ${esc(MEAL_NAMES[m])}: <b>${sum.meals[m]}</b></li>`).join('')}<li>Djece: <b>${sum.children}</b></li><li>Dječji meni: <b>${sum.childMenu}</b></li><li>Smještaj, osoba: <b>${sum.beds}</b></li><li>Prijevoz do Corberonea: <b>${sum.toVenue}</b></li><li>Prijevoz u grad: <b>${sum.toTown}</b></li><li>Poruka uz odgovor: <b>${rows.filter((r) => r.note).length}</b></li><li>Poruka čeka: <b>${post.waiting}</b></li><li>Poruka poslano: <b>${post.sent}</b></li></ul>
 <p><a href="odgovori.csv?kljuc=${encodeURIComponent(adminKey)}">Preuzmi kao tablicu (CSV)</a></p>
-<table><thead><tr><th>Stiglo</th><th>Odgovor</th><th>Gosti</th><th>Kontakt</th><th>Alergije</th><th>Smještaj</th><th>Prijevoz</th><th>Pjesma</th><th>Poruka</th></tr></thead><tbody>${body || '<tr><td colspan="9">Još nema odgovora.</td></tr>'}</tbody></table></body></html>`, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+<table><thead><tr><th>Stiglo</th><th>Odgovor</th><th>Gosti</th><th>Kontakt</th><th>Alergije</th><th>Smještaj</th><th>Prijevoz</th><th>Pjesma</th></tr></thead><tbody>${body || '<tr><td colspan="8">Još nema odgovora.</td></tr>'}</tbody></table></body></html>`, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   }
 
   return http.createServer((req, res) => {
