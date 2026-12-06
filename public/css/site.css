@@ -35,7 +35,7 @@ a { color: var(--ink); }
 .center { text-align: center; justify-content: center; }
 
 /* ---------- the painted story ---------- */
-.story { position: relative; height: 640vh; height: 640svh; }           /* 6.4 screens: five chapters, then the invitation */
+.story { position: relative; height: 640vh; height: 640svh; }           /* five chapters then the invitation; story.js re-sizes this so a chapter is never under 1100px */
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; justify-content: center; background: var(--ground); }
 .frame { position: relative; width: min(100vw, 62vh); width: min(100vw, 62svh); height: 100%; }   /* a portrait painting, centred on mid-size screens */
 .frame canvas[data-scene] { position: absolute; inset: 0; width: 100%; height: 100%; }

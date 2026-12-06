@@ -32,9 +32,15 @@
       const camPos = new T.Vector3(), look = new T.Vector3(), orb = new T.Vector3(), cenV = new T.Vector3();
       const clock = new T.Clock();
       let raf = 0, frame = 0, lastW = 0, lastH = 0, visible = true, raw = 0, cs = 0, danced = 0, rate = 0, mb = 0, idle = 0, lastRaw = -1, still = 0;
-      // chapters are one screen of scrolling each, counted from where the story section starts on the page
-      const onScroll = () => { raw = (window.scrollY - (root.getBoundingClientRect().top + window.scrollY)) / (stage.clientHeight || window.innerHeight || 844); };
-      window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll(); cs = Math.max(0, Math.min(MAXC, raw));
+      // Chapters are one screen of scrolling each, but never less than 1100px: a mouse notch is a fixed ~120px, so on
+      // a short laptop screen a screen-sized chapter made the story race. The section is sized here to match; the CSS
+      // height (640svh) only holds its place until this runs.
+      const screen = () => stage.clientHeight || window.innerHeight || 844;
+      const chapter = () => Math.max(screen(), 1100);
+      const layout = () => { root.style.height = Math.round(MAXC * chapter() + screen()) + 'px'; };
+      const onScroll = () => { raw = (window.scrollY - (root.getBoundingClientRect().top + window.scrollY)) / chapter(); };
+      const onResize = () => { layout(); onScroll(); };
+      window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onResize); onResize(); cs = Math.max(0, Math.min(MAXC, raw));
       danced = Math.max(0, danceAt(cs) - 0.4); fig.seek(danced);
       const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { visible = es[0].isIntersecting; }) : null;
       if (io) io.observe(canvas);
@@ -87,7 +93,7 @@
       };
       tick();
 
-      return () => { cancelAnimationFrame(raf); clearTimeout(failSafe); if (io) io.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); world.dispose(); painter.dispose(); };
+      return () => { cancelAnimationFrame(raf); clearTimeout(failSafe); if (io) io.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); world.dispose(); painter.dispose(); };
     }
 
     // How the picture is painted: short soft dabs of broken colour that shimmer a little.
