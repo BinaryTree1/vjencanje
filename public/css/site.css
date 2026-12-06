@@ -56,7 +56,8 @@ a { color: var(--ink); }
 /* While the URL bar is visible the stage's bottom (100lvh - 100dvh) sits below the fold, so the
    captions ride that much higher; the shift happens over the dark scrim, where it is unobtrusive. */
 .caps { position: absolute; left: 0; right: 0; bottom: 0; bottom: calc(100lvh - 100dvh); height: 260px; opacity: 0; pointer-events: none; color: var(--cream); text-align: center; text-shadow: 0 1px 14px rgba(8, 18, 30, .55); }
-.cap { position: absolute; left: 16px; right: 16px; bottom: calc(64px + env(safe-area-inset-bottom)); opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* The caption clears the bar below it (bar top: bottom 14px + 44px tall) by a readable margin. */
+.cap { position: absolute; left: 16px; right: 16px; bottom: calc(86px + env(safe-area-inset-bottom)); opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .cap .lbl { color: #F6E7A8; font-size: 15px; }
 .cap .names { font-size: clamp(27px, 8.5vw, 35px); }
 .cap .line { font-weight: 300; font-size: clamp(19px, 5.7vw, 23px); line-height: 1.5; }
@@ -74,7 +75,7 @@ a { color: var(--ink); }
 /* Samsung Internet floats its own "go to top" button over the bottom ~60px, centre. On touch
    screens the bar rides above that band, and the captions above the bar. */
 @media (pointer: coarse) {
-  .cap { bottom: calc(120px + env(safe-area-inset-bottom)); }
+  .cap { bottom: calc(138px + env(safe-area-inset-bottom)); }
   .cue { bottom: calc(66px + env(safe-area-inset-bottom)); }
 }
 .invite { position: absolute; inset: 0; opacity: 0; visibility: hidden; padding: 40px 28px 24vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; pointer-events: none; }
@@ -215,7 +216,7 @@ textarea.in { padding: 12px 16px; resize: none; }
   .frame canvas[data-scene], .scrim { -webkit-mask-image: none; mask-image: none; }
   .scrim { height: 40%; }
   .caps { height: 300px; }
-  .cap { left: 0; right: 0; margin: 0 auto; max-width: 900px; bottom: 66px; gap: 8px; }
+  .cap { left: 0; right: 0; margin: 0 auto; max-width: 900px; bottom: 90px; gap: 8px; }
   .cap .lbl { font-size: 18px; }
   .cap .names { font-size: 56px; }
   .cap .line { font-size: 34px; }
