@@ -1,5 +1,5 @@
-/* The RSVP: four short steps (coming or not, who and which of them are children, food, then accommodation, transport and a note), sent to /api/rsvp.
-   A guest who cannot come only gives a name and, if they like, a note. */
+/* The RSVP: four short steps (coming or not, who and which of them are children, food, then accommodation, transport and a song), sent to /api/rsvp.
+   Messages to the couple have their own section below ('Poruka za kasnije'); the form sends note as ''. */
 (function () {
   const form = document.querySelector('[data-rsvp]');
   if (!form) return;
@@ -85,7 +85,7 @@
       for (let i = 1; i < ages.length; i++) if (state.kids[i].on && !(/^\d{1,2}$/.test(state.kids[i].age) && Number(state.kids[i].age) <= 17)) return fail('Upišite dob djeteta (gost ' + (i + 1) + '), od 0 do 17.', $('[data-age]', ages[i]));
     }
     if (state.step === 4 && form.elements.ride.checked && coming() && !form.querySelector('input[name="leg"]:checked')) return fail('Odaberite barem jednu vožnju.', form.elements.leg[0]);
-    if (state.step === 4 && form.elements.stay.checked && coming() && form.elements.contact.value.trim().length < 5) return fail('Za smještaj upišite telefon ili email, da vam javimo prijedlog.', form.elements.contact);
+    if (state.step === 4 && form.elements.stay.checked && coming() && form.elements.contact.value.trim().length < 5) return fail('Za smještaj upišite email ili telefon', form.elements.contact);
     return fail('') || true;
   }
   function go(step) {
@@ -111,7 +111,8 @@
       transport: here && form.elements.ride.checked ? { people: state.ridePeople, legs: Array.from(form.querySelectorAll('input[name="leg"]:checked'), (el) => el.value) } : null,
       contact: here ? form.elements.contact.value.trim() : '',
       song: here ? form.elements.song.value.trim() : '',
-      note: form.elements.note.value.trim(),
+      // The message field left the form: 'Poruka za kasnije' below is the one place to write to the couple.
+      note: '',
       website: form.elements.website.value,
     };
   }
