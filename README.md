@@ -31,7 +31,7 @@ failure is logged. The guest only sees an error if none of them worked.
 - `rsvp_responses`: one row per form sent. `rsvp_guests`: one row per person named in it.
 - A guest who answers again under the same name gets a new row; the older one is marked `superseded = 1`.
 - Three views give the current picture, and are the easiest thing to query:
-  - `rsvp_totals`: one row with all the totals (guests coming, meals by kind, children and how many take the children's menu, beds for the wedding night, seats needed on each ride: church to Corberon, and back to town).
+  - `rsvp_totals`: one row with all the totals (guests coming, meals by kind, children, beds for the wedding night, seats needed on each ride: church to Corberon, and back to town).
   - `rsvp_guest_list`: every person who is coming, with their meal, their age and seat if a child, and who answered for them.
   - `rsvp_current`: the answers that count (latest per person), including those who cannot come.
 

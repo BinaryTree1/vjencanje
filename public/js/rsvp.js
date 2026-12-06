@@ -8,7 +8,7 @@
   const errorEl = $('[data-error]'), back = $('[data-back]'), next = $('[data-next]');
   const MEALS = [['sve', 'Jedem sve'], ['vegetarijanski', 'Vegetarijanski'], ['veganski', 'Veganski'], ['bez-glutena', 'Bez glutena']];
   const MAX_GUESTS = 8, SAVED = 'vjencanje-odgovor';
-  const kid = () => ({ on: false, age: '' }); // guest 2 and up may be a child: only the age is asked; every child takes the children's menu
+  const kid = () => ({ on: false, age: '' }); // guest 2 and up may be a child: only the age is asked; a child chooses a meal like everyone
   const state = { step: 1, count: 2, names: ['', ''], kids: [kid(), kid()], meals: ['sve', 'sve'], stayPeople: 2, ridePeople: 2, sending: false };
 
   const coming = () => { const r = form.querySelector('input[name="attending"]:checked'); return r ? r.value === 'da' : null; };
@@ -33,11 +33,9 @@
         '<span class="kid-more"' + (state.kids[i].on ? '' : ' hidden') + '><label class="age">Dob<input class="in" type="text" inputmode="numeric" maxlength="2" data-age value="' + esc(state.kids[i].age) + '"></label></span></div>' : '') + '</div>').join('');
   }
   function drawMeals() {
-    // A child has nothing to choose here — the children's menu is theirs; the line says so instead of asking.
     $('[data-meals]').innerHTML = Array.from({ length: state.count }, (_, i) =>
-      '<div class="field" role="group" aria-label="' + esc(state.names[i] || 'Gost ' + (i + 1)) + '">' + esc(state.names[i] || 'Gost ' + (i + 1)) +
-      (state.kids[i].on ? ' <span class="mut">— dječji meni</span>'
-        : '<div class="chips">' + MEALS.map(([v, label]) => '<label class="chip"><input type="radio" name="meal-' + i + '" value="' + v + '"' + (state.meals[i] === v ? ' checked' : '') + '>' + label + '</label>').join('') + '</div>') + '</div>').join('');
+      '<div class="field" role="group" aria-label="' + esc(state.names[i] || 'Gost ' + (i + 1)) + '">' + esc(state.names[i] || 'Gost ' + (i + 1)) + '<div class="chips">' +
+      MEALS.map(([v, label]) => '<label class="chip"><input type="radio" name="meal-' + i + '" value="' + v + '"' + (state.meals[i] === v ? ' checked' : '') + '>' + label + '</label>').join('') + '</div></div>').join('');
   }
 
   function show() {
@@ -99,10 +97,7 @@
     const here = coming(), n = here ? state.count : 1;
     return {
       attending: here,
-      guests: state.names.slice(0, n).map((name, i) => {
-        const child = here && i > 0 && state.kids[i].on ? { age: Number(state.kids[i].age) } : null; // menu is implied: every child eats the children's menu
-        return { name: name.trim(), meal: here && !child ? state.meals[i] : null, child };
-      }),
+      guests: state.names.slice(0, n).map((name, i) => ({ name: name.trim(), meal: here ? state.meals[i] : null, child: here && i > 0 && state.kids[i].on ? { age: Number(state.kids[i].age) } : null })),
       allergies: here ? form.elements.allergies.value.trim() : '',
       accommodation: here && form.elements.stay.checked ? { people: state.stayPeople } : null,
       transport: here && form.elements.ride.checked ? { people: state.ridePeople, legs: Array.from(form.querySelectorAll('input[name="leg"]:checked'), (el) => el.value) } : null,

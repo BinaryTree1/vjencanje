@@ -27,9 +27,8 @@ CREATE TABLE IF NOT EXISTS rsvp_guests (
   response_id INT UNSIGNED NOT NULL COMMENT 'The answer this guest belongs to',
   position TINYINT UNSIGNED NOT NULL COMMENT '1 = the person who answered, 2 and up = their company',
   full_name VARCHAR(80) NOT NULL,
-  meal ENUM('sve', 'vegetarijanski', 'veganski', 'bez-glutena') NULL COMMENT 'sve = eats everything; NULL when not coming or when a child takes the children''s menu',
-  child_age TINYINT UNSIGNED NULL COMMENT 'Age in years when this guest is a child (0 to 12, the couple''s cut-off); NULL for adults',
-  child_menu TINYINT(1) NULL COMMENT 'For a child: 1 = the children''s menu (meal is then NULL), 0 = eats the meal chosen above; every child has their own seat',
+  meal ENUM('sve', 'vegetarijanski', 'veganski', 'bez-glutena') NULL COMMENT 'sve = eats everything; NULL when not coming',
+  child_age TINYINT UNSIGNED NULL COMMENT 'Age in years when this guest is a child (0 to 12, the couple''s cut-off); NULL for adults. A child has their own seat and chooses a meal like everyone.',
   KEY by_response (response_id),
   CONSTRAINT guest_of_response FOREIGN KEY (response_id) REFERENCES rsvp_responses (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='One row per person named in an RSVP answer.';
@@ -41,7 +40,7 @@ FROM rsvp_responses
 WHERE superseded = 0;
 
 CREATE OR REPLACE VIEW rsvp_guest_list AS
-SELECT g.full_name, g.meal, g.child_age, g.child_menu, r.contact_name AS answered_by, r.allergies AS party_allergies, r.wants_accommodation, r.received_at
+SELECT g.full_name, g.meal, g.child_age, r.contact_name AS answered_by, r.allergies AS party_allergies, r.wants_accommodation, r.received_at
 FROM rsvp_guests g
 JOIN rsvp_responses r ON r.id = g.response_id
 WHERE r.superseded = 0 AND r.attending = 1;
@@ -57,7 +56,6 @@ SELECT
   (SELECT COUNT(*) FROM rsvp_guest_list WHERE meal = 'veganski') AS meals_vegan,
   (SELECT COUNT(*) FROM rsvp_guest_list WHERE meal = 'bez-glutena') AS meals_gluten_free,
   (SELECT COUNT(*) FROM rsvp_guest_list WHERE child_age IS NOT NULL) AS children,
-  (SELECT COUNT(*) FROM rsvp_guest_list WHERE child_menu = 1) AS children_menu,
   COALESCE(SUM(IF(wants_accommodation = 1, accommodation_people, 0)), 0) AS accommodation_people,
   COALESCE(SUM(IF(ride_to_corberon = 1, transport_people, 0)), 0) AS seats_to_corberon,
   COALESCE(SUM(IF(ride_to_town = 1, transport_people, 0)), 0) AS seats_to_town
