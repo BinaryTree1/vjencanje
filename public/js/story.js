@@ -28,6 +28,35 @@
       let revealAt = -1, loaded = false;
       fig.ready.then(() => { loaded = true; });
       const failSafe = setTimeout(() => { loaded = true; }, 6000);
+      // A reader who has not moved gets one wordless demonstration: a little after the painting
+      // has revealed, the page dips and settles back by itself, winding the dance a few steps.
+      // The reader's first wheel, touch or key cancels it for good; reduced motion skips it.
+      let touched = false;
+      const firstTouch = () => { touched = true; ['wheel', 'touchstart', 'keydown'].forEach((e) => window.removeEventListener(e, firstTouch)); };
+      ['wheel', 'touchstart', 'keydown'].forEach((e) => window.addEventListener(e, firstTouch, { passive: true }));
+      const nudge = () => {
+        if (touched || window.scrollY > 4 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const A = 170, D = 1800;
+        let t0 = 0;
+        const step = (t) => {
+          if (touched) return;
+          if (!t0) t0 = t;
+          const k = Math.min(1, (t - t0) / D);
+          window.scrollTo(0, Math.round(Math.sin(Math.PI * k) * A));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const nudgeTimer = setTimeout(nudge, 5200);
+      // The cue is a button too: a tap carries the story one chapter on. The skip jumps to the
+      // invitation. Both count as the reader's first touch, so the nudge never fights them.
+      const rootTop = () => root.getBoundingClientRect().top + window.scrollY;
+      const cueEl = root.querySelector('[data-cue]'), skipEl = root.querySelector('[data-skip]');
+      const glide = (c) => { firstTouch(); window.scrollTo({ top: rootTop() + c * chapter(), behavior: 'smooth' }); };
+      const onCue = () => glide(Math.min(MAXC, Math.floor(raw + 1.001)));
+      const onSkip = () => glide(MAXC);
+      if (cueEl) cueEl.addEventListener('click', onCue);
+      if (skipEl) skipEl.addEventListener('click', onSkip);
       const caps = P.captions(root);
       const camPos = new T.Vector3(), look = new T.Vector3(), orb = new T.Vector3(), cenV = new T.Vector3();
       const clock = new T.Clock();
@@ -93,7 +122,7 @@
       };
       tick();
 
-      return () => { cancelAnimationFrame(raf); clearTimeout(failSafe); if (io) io.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); world.dispose(); painter.dispose(); };
+      return () => { cancelAnimationFrame(raf); clearTimeout(failSafe); clearTimeout(nudgeTimer); firstTouch(); if (cueEl) cueEl.removeEventListener('click', onCue); if (skipEl) skipEl.removeEventListener('click', onSkip); if (io) io.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); world.dispose(); painter.dispose(); };
     }
 
     // How the picture is painted: short soft dabs of broken colour that shimmer a little.

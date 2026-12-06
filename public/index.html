@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#EEF0E6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+GB+S:wght@300;400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@300;400&amp;display=swap">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -35,6 +35,17 @@
           <p class="lbl">24. 4. 2027.</p>
           <h1 class="names">Maja &amp; Filip</h1>
           <p class="hint">Palčeve u pogon, zabava nas čeka!</p>
+          <!-- The scroll gesture itself, drawn: a fingertip flicking up on touch screens, a mouse wheel rolling on desktops. -->
+          <div class="gesture" aria-hidden="true">
+            <svg class="g-touch" viewBox="0 0 24 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M12 36v-22" opacity=".35"></path>
+              <g class="g-dot"><circle cx="12" cy="30" r="5.5"></circle><circle cx="12" cy="30" r="1.4" fill="currentColor" stroke="none"></circle></g>
+            </svg>
+            <svg class="g-mouse" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <rect x="5" y="3" width="14" height="26" rx="7"></rect>
+              <circle class="g-wheel" cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </div>
         </div>
         <div class="cap" data-cap="1">
           <p class="lbl">Dragi naši,</p>
@@ -54,11 +65,16 @@
           <p class="lbl">S našim gostima</p>
           <p class="line">plešemo do zore</p>
         </div>
-        <!-- One cue only: scroll down. (Dots looked like a carousel pager and invited sideways swipes.) -->
-        <div class="cue" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+        <!-- One cue only: down. (Dots looked like a carousel pager and invited sideways swipes.)
+             It is also a button: a tap carries the story one chapter on. -->
+        <div class="cue">
+          <button class="cue-btn" data-cue type="button" aria-label="Nastavi priču">
+            <svg width="26" height="28" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7l6 6 6-6"></path><path d="M6 16l6 6 6-6"></path></svg>
+          </button>
         </div>
       </div>
+      <!-- The way out for the impatient: straight to the invitation, where the story ends anyway. -->
+      <button class="skip" data-skip data-capbar type="button">Preskoči priču</button>
       <div class="invite" data-final>
         <p class="lbl">Pozivamo vas na naše vjenčanje</p>
         <p class="names">Maja &amp; Filip</p>
@@ -219,7 +235,8 @@
         </div>
         <label class="field" data-contact>Telefon ili email<span class="mut small">Javit ćemo vam se samo oko smještaja i prijevoza, i da vam pošaljemo fotografije nakon vjenčanja.</span><input class="in" type="text" name="contact" maxlength="120"></label>
         <label class="field" data-song>Pjesma koja vas diže na ples<input class="in" type="text" name="song" maxlength="120"></label>
-        <label class="field">Poruka mladencima<textarea class="in" name="note" rows="3" maxlength="600"></textarea></label>
+        <label class="field">Poruka mladencima<textarea class="in" name="note" rows="3" maxlength="600"></textarea>
+          <span class="mut small">Pročitat ćemo je tek nakon vjenčanja.</span></label>
       </fieldset>
 
       <p class="error" data-error role="alert" hidden></p>

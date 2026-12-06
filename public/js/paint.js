@@ -228,7 +228,7 @@
           if (r > 0) c.el.style.transform = 'translateY(' + (-d * 30).toFixed(1) + 'px)';
         });
         const bar = Math.round((1 - sm(endAt - 0.05, endAt + 0.25, cs)) * (show == null ? 1 : show) * 100) / 100;
-        if (bar !== lastBar) { lastBar = bar; bars.forEach((el) => { el.style.opacity = String(bar); }); }
+        if (bar !== lastBar) { lastBar = bar; bars.forEach((el) => { el.style.opacity = String(bar); el.style.visibility = bar <= 0 ? 'hidden' : 'visible'; }); }
         const f = Math.round(sm(endAt + 0.2, endAt + 0.55, cs) * 100) / 100;
         if (f !== lastFin) { lastFin = f; fins.forEach((fin) => { fin.style.opacity = String(f); fin.style.visibility = f <= 0 ? 'hidden' : 'visible'; fin.style.transform = 'translateY(' + ((1 - f) * 18).toFixed(1) + 'px)'; }); }
       },
