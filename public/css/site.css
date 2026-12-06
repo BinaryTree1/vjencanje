@@ -60,14 +60,14 @@ a { color: var(--ink); }
 .cap .line { font-weight: 300; font-size: clamp(19px, 5.7vw, 23px); line-height: 1.5; }
 .cap .sub, .cap .hint { font-size: 16px; color: #E6EAE2; }
 .cap .hint { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-top: 6px; }
-.dots { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
+.cue { position: absolute; left: 0; right: 0; bottom: calc(22px + env(safe-area-inset-bottom)); display: flex; justify-content: center; color: #F6E7A8; animation: cue-bob 2.2s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(7px); opacity: .95; } }
 /* Samsung Internet floats its own "go to top" button over the bottom ~60px, centre. On touch
    screens nothing of ours sits in that band: the button hovers over bare scrim instead of text. */
 @media (pointer: coarse) {
   .cap { bottom: calc(112px + env(safe-area-inset-bottom)); }
-  .dots { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .cue { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
-.dots span { width: 7px; height: 7px; border-radius: 50%; background: #F6E7A8; opacity: .38; transition: opacity .3s, transform .3s; }
 .invite { position: absolute; inset: 0; opacity: 0; visibility: hidden; padding: 40px 28px 24vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; pointer-events: none; }
 .invite .names { font-size: clamp(29px, 9vw, 37px); }
 .invite .rule { width: 56px; height: 1px; background: #4F7340; }
@@ -98,7 +98,7 @@ a { color: var(--ink); }
 .btn:disabled { opacity: .6; cursor: default; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 svg { overflow: visible; }
-.btn2 svg, .tip svg, .hint svg, .more svg { filter: url(#sketch); }
+.btn2 svg, .tip svg, .cue svg, .more svg { filter: url(#sketch); }
 
 /* ---------- the page below ---------- */
 .page { width: 100%; max-width: 440px; margin: 0 auto; padding: 18px 20px 0; display: flex; flex-direction: column; gap: 26px; }
@@ -212,9 +212,7 @@ textarea.in { padding: 12px 16px; resize: none; }
   .cap .line { font-size: 34px; }
   .cap .sub { font-size: 20px; }
   .cap .hint { font-size: 17px; margin-top: 8px; }
-  .cap .hint svg { width: 19px; height: 19px; }
-  .dots { bottom: 32px; gap: 12px; }
-  .dots span { width: 9px; height: 9px; }
+  .cue svg { width: 26px; height: 26px; }
   .invite { padding-bottom: 27vh; }
   .invite .names { font-size: 51px; }
   .invite .when { font-size: 23px; }
@@ -286,7 +284,8 @@ textarea.in { padding: 12px 16px; resize: none; }
 @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .bars span, .dots span, .btn, .btn2, .opt, .chip, .in, .tip { transition: none; }
+  .bars span, .btn, .btn2, .opt, .chip, .in, .tip { transition: none; }
+  .cue { animation: none; }
   .js [data-rise], .js .timeline li::before, .js .timeline li::after, .js .timeline li > span { opacity: 1; transform: none; transition: none; }
   .tile .num[data-tick], .steps fieldset:not([hidden]), .thanks:not([hidden]) .tick { animation: none; }
 }

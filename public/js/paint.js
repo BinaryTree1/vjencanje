@@ -217,9 +217,8 @@
   // bar leaves and the final card ([data-final]) comes in.
   function captions(root) {
     const caps = Array.prototype.map.call(root.querySelectorAll('[data-cap]'), (el) => ({ el, i: Number(el.getAttribute('data-cap')), op: -1 }));
-    const dots = Array.prototype.slice.call(root.querySelectorAll('[data-dot]'));
     const bars = Array.prototype.slice.call(root.querySelectorAll('[data-capbar]')), fins = Array.prototype.slice.call(root.querySelectorAll('[data-final]'));
-    let lastDot = -1, lastBar = -1, lastFin = -1;
+    let lastBar = -1, lastFin = -1;
     return {
       update(cs, endAt, show) {
         caps.forEach((c) => {
@@ -228,8 +227,6 @@
           if (r !== c.op) { c.op = r; c.el.style.opacity = String(r); c.el.style.visibility = r <= 0 ? 'hidden' : 'visible'; }
           if (r > 0) c.el.style.transform = 'translateY(' + (-d * 30).toFixed(1) + 'px)';
         });
-        const active = Math.max(0, Math.min(dots.length - 1, Math.round(cs)));
-        if (active !== lastDot) { lastDot = active; dots.forEach((el, i) => { el.style.opacity = i === active ? '1' : '0.38'; el.style.transform = i === active ? 'scale(1.5)' : 'scale(1)'; }); }
         const bar = Math.round((1 - sm(endAt - 0.05, endAt + 0.25, cs)) * (show == null ? 1 : show) * 100) / 100;
         if (bar !== lastBar) { lastBar = bar; bars.forEach((el) => { el.style.opacity = String(bar); }); }
         const f = Math.round(sm(endAt + 0.2, endAt + 0.55, cs) * 100) / 100;
