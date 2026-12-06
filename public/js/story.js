@@ -346,8 +346,8 @@
 
       // ---- the couple ----
       const fig = window.WeddingFigures.create(T, { anisotropy: 2, hemRadius: 0.48, loop: false, textures: {
-        groomBody: 'img/groom_body_color.jpg', groomHead: 'img/groom_head_brown.jpg',
-        brideBody: 'img/bride_body_white2.jpg', brideHead: 'img/bride_head_brown.jpg' } });
+        groomBody: 'img/groom_body_color.webp', groomHead: 'img/groom_head_brown.webp',
+        brideBody: 'img/bride_body_white2.webp', brideHead: 'img/bride_head_brown.webp' } });
       fig.group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
       fig.group.position.y = 0.14;
       scene.add(fig.group);

@@ -1,3 +1,5 @@
+/* The hand, self-hosted: one variable file (weights 300-400), subset to the page's characters. */
+@font-face { font-family: 'Playwrite DE Grund'; src: url('../font/playwrite-de-grund.woff2') format('woff2'); font-weight: 100 400; font-style: normal; font-display: swap; }
 /* Maja & Filip: one page. Top: the painted scroll story. Below: details and the RSVP, drawn by hand. */
 :root {
   --ground: #EEF0E6;   /* bare canvas, also the painter's ground colour in story.js */
@@ -7,10 +9,12 @@
   --paper: #FFFDF6;
   --card: #F6F7F0;
   --cream: #FBF8EE;
-  /* one hand for the whole page: Playwrite GB S, modern British school handwriting, joined but open and easy to read. It has weights 100 to 400 only, so text is
-     300 and everything emphasised is 400 (font-synthesis is off, so the browser never fakes a bolder cut). */
-  /* Playwrite DE Grund, not GB S: the same hand-written family, but the print (unjoined) school
-     model — noticeably easier to read at small sizes while keeping the hand-drawn character. */
+  /* One hand for the whole page, weights 100-400 only: text is 300 and everything emphasised is 400
+     (font-synthesis is off, so the browser never fakes a bolder cut).
+     Playwrite DE Grund, not GB S: the same hand-written family, but the print (unjoined) school
+     model — noticeably easier to read at small sizes while keeping the hand-drawn character.
+     Self-hosted and subset to the page's own 107 characters (15 KB, one variable file for both
+     weights); regenerate the subset if new text brings new characters. */
   --hand: 'Playwrite DE Grund', 'Segoe Print', 'Bradley Hand', cursive;
   /* Outlines are never quite straight: these uneven corner curves bow every edge a little, as a pen would. */
   --wob-a: 255px 18px 225px 18px / 18px 225px 18px 255px;
