@@ -1,0 +1,21 @@
+# Vjenčanje's site block, owned by this repository.
+#
+# The proxy is shared: one Caddy process binds :80/:443 for the whole box and
+# the root Caddyfile globs /etc/caddy/sites/conf.d/*.caddy. Each application
+# publishes its own file there; ours is this one. A mistake here fails
+# validation and leaves the running configuration serving, so a bad edit
+# cannot take down the other sites behind the same process.
+#
+filipimaja.com {
+	encode zstd gzip
+
+	# By container name on ruum-cars' network. The app serves its own static
+	# files (and compresses them itself); reverse_proxy only.
+	reverse_proxy vjencanje-app-1:4173
+}
+
+# Spaceship accepted a www host for this domain (it refused one for
+# timprijatelji.com), so both names resolve here and www redirects to the apex.
+www.filipimaja.com {
+	redir https://filipimaja.com{uri} permanent
+}

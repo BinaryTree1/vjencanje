@@ -1,0 +1,63 @@
+# Vjenčanje's own compose project on the shared box, kept apart from ruum-cars,
+# kvadrat, menyu and timprijatelji. The app joins ruum-cars_default only so the
+# shared Caddy can reach it by container name; MariaDB stays on a private
+# network nothing else can see.
+#
+# Secrets live in /opt/vjencanje/.env on the box (chmod 600, never committed):
+#   DB_PASSWORD  MariaDB password for the vjencanje user (generated on first deploy)
+#   ADMIN_KEY    key for the private answers list at /odgovori (generated on first deploy)
+#   SMTP_URL, MAIL_TO, MAIL_FROM   optional; empty means no email copies and no
+#                                  weekly letters — the app says so at startup
+name: vjencanje
+
+services:
+  app:
+    build: ./src
+    restart: unless-stopped
+    networks: [caddy, internal]
+    environment:
+      PORT: 4173
+      # By container name, NOT the service name "db": the app also sits on
+      # ruum-cars_default for Caddy, where ruum-cars' own postgres answers to
+      # the alias "db", and Docker's DNS picks between the networks at random.
+      MYSQL_URL: mysql://vjencanje:${DB_PASSWORD}@vjencanje-db-1:3306/vjencanje
+      # Second copy of every answer, on the host where scp and the backup reach it
+      DATA_FILE: /data/odgovori.jsonl
+      LETTERS_FILE: /data/poruke.jsonl
+      ADMIN_KEY: ${ADMIN_KEY}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_TO: ${MAIL_TO:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    volumes:
+      # uid 1000 is the image's `node` user; deploy.sh chowns it on the host
+      - /opt/vjencanje/data:/data
+    # server.mjs exits at startup if MySQL cannot be reached, so wait for it
+    depends_on:
+      db:
+        condition: service_healthy
+    # deliberately no ports: the only way in is the shared Caddy
+    expose: ["4173"]
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    networks: [internal]
+    environment:
+      MARIADB_DATABASE: vjencanje
+      MARIADB_USER: vjencanje
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - /opt/vjencanje/db:/var/lib/mysql
+    healthcheck:
+      # ships with the mariadb image; --innodb_initialized waits out crash recovery
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+networks:
+  caddy:
+    name: ruum-cars_default
+    external: true
+  internal: {}
