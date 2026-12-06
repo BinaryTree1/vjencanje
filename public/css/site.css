@@ -61,6 +61,12 @@ a { color: var(--ink); }
 .cap .sub, .cap .hint { font-size: 16px; color: #E6EAE2; }
 .cap .hint { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-top: 6px; }
 .dots { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
+/* Samsung Internet floats its own "go to top" button over the bottom ~60px, centre. On touch
+   screens nothing of ours sits in that band: the button hovers over bare scrim instead of text. */
+@media (pointer: coarse) {
+  .cap { bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .dots { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
 .dots span { width: 7px; height: 7px; border-radius: 50%; background: #F6E7A8; opacity: .38; transition: opacity .3s, transform .3s; }
 .invite { position: absolute; inset: 0; opacity: 0; visibility: hidden; padding: 40px 28px 24vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; pointer-events: none; }
 .invite .names { font-size: clamp(29px, 9vw, 37px); }
