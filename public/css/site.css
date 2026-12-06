@@ -62,25 +62,20 @@ a { color: var(--ink); }
 .cap .line { font-weight: 300; font-size: clamp(19px, 5.7vw, 23px); line-height: 1.5; }
 .cap .sub, .cap .hint { font-size: 16px; color: #E6EAE2; }
 .cap .hint { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-top: 6px; }
+/* The one piece of navigation: chevron (next), a thin progress line, and "Pozivnica" (jump to
+   the end), in a slim bar. The chevron is the page's single scroll indicator. */
 .cue { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; }
-.cue-btn { pointer-events: auto; display: flex; padding: 8px 26px; background: none; border: 0; color: #F6E7A8; cursor: pointer; animation: cue-bob 2.2s ease-in-out infinite; }
-@keyframes cue-bob { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(9px); opacity: 1; } }
-.skip { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; opacity: 0; pointer-events: auto; background: rgba(14, 30, 44, .35); border: 0; border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 14px; color: var(--cream); cursor: pointer; }
-/* The gesture, drawn: on touch screens a fingertip flicks up along its track, on desktops the
-   wheel dot rolls down the mouse. Shown with the first caption only; it fades away with it. */
-.gesture { margin-top: 2px; }
-.gesture svg { display: block; width: 26px; height: 46px; }
-.g-touch { display: none; }
-@media (pointer: coarse) { .g-touch { display: block; } .g-mouse { display: none; } }
-.g-dot { animation: g-flick 2s ease-in-out infinite; }
-@keyframes g-flick { 0%, 15% { transform: translateY(6px); opacity: 0; } 35% { opacity: 1; } 75%, 100% { transform: translateY(-14px); opacity: 0; } }
-.g-wheel { animation: g-roll 2s ease-in-out infinite; }
-@keyframes g-roll { 0%, 15% { transform: translateY(0); opacity: 0; } 35% { opacity: 1; } 75%, 100% { transform: translateY(9px); opacity: 0; } }
+.bar { pointer-events: auto; display: flex; align-items: center; gap: 12px; width: min(400px, calc(100% - 32px)); height: 44px; padding: 0 7px 0 2px; border-radius: 999px; background: rgba(10, 22, 34, .55); border: 1px solid rgba(246, 231, 168, .22); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.cue-btn { display: flex; padding: 6px 10px; background: none; border: 0; color: #F6E7A8; cursor: pointer; animation: cue-bob 2.2s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-2px); opacity: .6; } 50% { transform: translateY(3px); opacity: 1; } }
+.bar-track { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(243, 239, 226, .22); }
+.bar-track i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: #F6E7A8; }
+.bar-end { font: inherit; font-size: 14px; color: #F6E7A8; background: rgba(246, 231, 168, .14); border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
 /* Samsung Internet floats its own "go to top" button over the bottom ~60px, centre. On touch
-   screens nothing of ours sits in that band: the button hovers over bare scrim instead of text. */
+   screens the bar rides above that band, and the captions above the bar. */
 @media (pointer: coarse) {
-  .cap { bottom: calc(112px + env(safe-area-inset-bottom)); }
-  .cue { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .cap { bottom: calc(120px + env(safe-area-inset-bottom)); }
+  .cue { bottom: calc(66px + env(safe-area-inset-bottom)); }
 }
 .invite { position: absolute; inset: 0; opacity: 0; visibility: hidden; padding: 40px 28px 24vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; pointer-events: none; }
 .invite .names { font-size: clamp(29px, 9vw, 37px); }
@@ -299,7 +294,7 @@ textarea.in { padding: 12px 16px; resize: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .bars span, .btn, .btn2, .opt, .chip, .in, .tip { transition: none; }
-  .cue-btn, .g-dot, .g-wheel { animation: none; }
+  .cue-btn { animation: none; }
   .js [data-rise], .js .timeline li::before, .js .timeline li::after, .js .timeline li > span { opacity: 1; transform: none; transition: none; }
   .tile .num[data-tick], .steps fieldset:not([hidden]), .thanks:not([hidden]) .tick { animation: none; }
 }

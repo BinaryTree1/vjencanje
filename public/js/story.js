@@ -52,6 +52,8 @@
       // invitation. Both count as the reader's first touch, so the nudge never fights them.
       const rootTop = () => root.getBoundingClientRect().top + window.scrollY;
       const cueEl = root.querySelector('[data-cue]'), skipEl = root.querySelector('[data-skip]');
+      const progressEl = root.querySelector('[data-progress]');
+      let lastProg = -1;
       const glide = (c) => { firstTouch(); window.scrollTo({ top: rootTop() + c * chapter(), behavior: 'smooth' }); };
       const onCue = () => glide(Math.min(MAXC, Math.floor(raw + 1.001)));
       const onSkip = () => glide(MAXC);
@@ -92,6 +94,7 @@
         U.uReveal.value = reveal;
         U.uFade.value = sm(END, END + 0.5, cs);
         caps.update(cs, END, sm(0.25, 0.8, reveal));
+        if (progressEl) { const w = Math.round(Math.max(0, Math.min(1, cs / END)) * 1000) / 10; if (w !== lastProg) { lastProg = w; progressEl.style.width = w + '%'; } }
         // the dance follows the scroll: forwards when scrolling down, backwards when scrolling up, still when the reader rests
         if (Math.abs(raw - lastRaw) > 0.0005) { idle = 0; lastRaw = raw; } else idle += dt;
         let want = danceAt(goal);

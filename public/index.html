@@ -35,17 +35,6 @@
           <p class="lbl">24. 4. 2027.</p>
           <h1 class="names">Maja &amp; Filip</h1>
           <p class="hint">Palčeve u pogon, zabava nas čeka!</p>
-          <!-- The scroll gesture itself, drawn: a fingertip flicking up on touch screens, a mouse wheel rolling on desktops. -->
-          <div class="gesture" aria-hidden="true">
-            <svg class="g-touch" viewBox="0 0 24 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <path d="M12 36v-22" opacity=".35"></path>
-              <g class="g-dot"><circle cx="12" cy="30" r="5.5"></circle><circle cx="12" cy="30" r="1.4" fill="currentColor" stroke="none"></circle></g>
-            </svg>
-            <svg class="g-mouse" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <rect x="5" y="3" width="14" height="26" rx="7"></rect>
-              <circle class="g-wheel" cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"></circle>
-            </svg>
-          </div>
         </div>
         <div class="cap" data-cap="1">
           <p class="lbl">Dragi naši,</p>
@@ -65,16 +54,19 @@
           <p class="lbl">S našim gostima</p>
           <p class="line">plešemo do zore</p>
         </div>
-        <!-- One cue only: down. (Dots looked like a carousel pager and invited sideways swipes.)
-             It is also a button: a tap carries the story one chapter on. -->
+        <!-- The one piece of navigation: a slim bar with the single scroll indicator (the chevron,
+             also a button: next chapter), a thin line showing how far along the story is, and
+             "Pozivnica" to jump to the end. Dots read as a carousel; a line cannot. -->
         <div class="cue">
-          <button class="cue-btn" data-cue type="button" aria-label="Nastavi priču">
-            <svg width="26" height="28" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7l6 6 6-6"></path><path d="M6 16l6 6 6-6"></path></svg>
-          </button>
+          <div class="bar">
+            <button class="cue-btn" data-cue type="button" aria-label="Nastavi priču">
+              <svg width="24" height="26" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7l6 6 6-6"></path><path d="M6 16l6 6 6-6"></path></svg>
+            </button>
+            <div class="bar-track" aria-hidden="true"><i data-progress></i></div>
+            <button class="bar-end" data-skip type="button">Pozivnica</button>
+          </div>
         </div>
       </div>
-      <!-- The way out for the impatient: straight to the invitation, where the story ends anyway. -->
-      <button class="skip" data-skip data-capbar type="button">Preskoči priču</button>
       <div class="invite" data-final>
         <p class="lbl">Pozivamo vas na naše vjenčanje</p>
         <p class="names">Maja &amp; Filip</p>
