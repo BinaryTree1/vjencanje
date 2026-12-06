@@ -31,7 +31,7 @@
     $('[data-names]').innerHTML = Array.from({ length: n }, (_, i) =>
       '<div class="guest" data-guest><label class="field">' + (i === 0 ? 'Ime i prezime' : 'Ime i prezime, gost ' + (i + 1)) +
       '<input class="in" type="text" data-name maxlength="80" autocomplete="' + (i === 0 ? 'name' : 'off') + '" value="' + esc(state.names[i] || '') + '"></label>' +
-      (n > 1 && i > 0 ? '<div class="kid"><label class="chip"><input type="checkbox" data-child' + (state.kids[i].on ? ' checked' : '') + '>Dijete</label>' +
+      (n > 1 && i > 0 ? '<div class="kid"><label class="chip"><input type="checkbox" data-child' + (state.kids[i].on ? ' checked' : '') + '>Ova osoba je dijete</label>' +
         '<span class="kid-more"' + (state.kids[i].on ? '' : ' hidden') + '><label class="age">Dob<input class="in" type="text" inputmode="numeric" maxlength="2" data-age value="' + esc(state.kids[i].age) + '"></label>' +
         '<span class="seats" role="group" aria-label="Što dijete jede">' + menu(i, 'da', 'Dječji meni') + menu(i, 'ne', 'Jede kao odrasli') + '</span></span></div>' : '') + '</div>').join('');
   }
