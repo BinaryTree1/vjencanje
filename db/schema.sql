@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS rsvp_guests (
   position TINYINT UNSIGNED NOT NULL COMMENT '1 = the person who answered, 2 and up = their company',
   full_name VARCHAR(80) NOT NULL,
   meal ENUM('sve', 'vegetarijanski', 'veganski', 'bez-glutena') NULL COMMENT 'sve = eats everything; NULL when not coming or when a child takes the children''s menu',
-  child_age TINYINT UNSIGNED NULL COMMENT 'Age in years when this guest is a child (0 to 17); NULL for adults',
+  child_age TINYINT UNSIGNED NULL COMMENT 'Age in years when this guest is a child (0 to 12, the couple''s cut-off); NULL for adults',
   child_menu TINYINT(1) NULL COMMENT 'For a child: 1 = the children''s menu (meal is then NULL), 0 = eats the meal chosen above; every child has their own seat',
   KEY by_response (response_id),
   CONSTRAINT guest_of_response FOREIGN KEY (response_id) REFERENCES rsvp_responses (id) ON DELETE CASCADE

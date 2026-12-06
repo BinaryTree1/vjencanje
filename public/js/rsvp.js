@@ -79,7 +79,7 @@
       const inputs = form.querySelectorAll('[data-name]');
       for (let i = 0; i < inputs.length; i++) if (inputs[i].value.trim().length < 2) return fail(i === 0 ? 'Upišite ime i prezime.' : 'Upišite ime i prezime za gosta ' + (i + 1) + '.', inputs[i]);
       const ages = form.querySelectorAll('[data-guest]');
-      for (let i = 1; i < ages.length; i++) if (state.kids[i].on && !(/^\d{1,2}$/.test(state.kids[i].age) && Number(state.kids[i].age) <= 17)) return fail('Upišite dob djeteta (gost ' + (i + 1) + '), od 0 do 17.', $('[data-age]', ages[i]));
+      for (let i = 1; i < ages.length; i++) if (state.kids[i].on && !(/^\d{1,2}$/.test(state.kids[i].age) && Number(state.kids[i].age) <= 12)) return fail('Upišite dob djeteta (gost ' + (i + 1) + '), do 12 godina.', $('[data-age]', ages[i]));
     }
     if (state.step === 4 && form.elements.ride.checked && coming() && !form.querySelector('input[name="leg"]:checked')) return fail('Odaberite barem jednu vožnju.', form.elements.leg[0]);
     if (state.step === 4 && form.elements.stay.checked && coming() && form.elements.contact.value.trim().length < 5) return fail('Za smještaj upišite email ili telefon', form.elements.contact);
